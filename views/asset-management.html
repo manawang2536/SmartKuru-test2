@@ -1,0 +1,147 @@
+<!-- ==========================================================================
+     SmartKuru V.2.0.0 - Executive Asset Management View
+     ========================================================================== -->
+<div id="asset-management-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span>งานทะเบียนครุภัณฑ์</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-blue-600 font-medium">ทะเบียนครุภัณฑ์</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/20">
+                    <i data-lucide="package" class="w-5 h-5"></i>
+                </span>
+                ทะเบียนครุภัณฑ์
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">จัดการ ค้นหา กรองข้อมูล ทะเบียนประวัติ และส่งออกข้อมูลครุภัณฑ์ทั้งหมดในระบบ</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="printRoomInventoryBtn" type="button"
+                class="bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs sm:text-sm font-semibold py-2.5 px-3.5 rounded-xl transition-all flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i> บัญชีประจำห้อง
+            </button>
+            <button id="importCsvBtn" type="button"
+                class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold py-2.5 px-3.5 rounded-xl transition-all flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-4 h-4"></i> นำเข้า CSV
+            </button>
+            <button id="exportCsvBtn" type="button"
+                class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all flex items-center gap-2 hover:scale-[1.02]">
+                <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลด CSV
+            </button>
+            <button id="addNewAssetBtn" type="button"
+                class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-semibold py-2.5 px-5 rounded-xl shadow-sm shadow-blue-500/20 transition-all flex items-center gap-2 hover:scale-[1.02]">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> เพิ่มครุภัณฑ์ใหม่
+            </button>
+        </div>
+    </div>
+
+    <!-- Segmented Navigation Tabs (สลับโหมด: ครุภัณฑ์ปกติ vs ถังขยะ สไตล์ profile.html) -->
+    <div class="flex items-center justify-between border-b border-slate-200">
+        <div class="flex gap-2 sm:gap-4 -mb-px">
+            <button type="button" id="tabAssetsNormal" class="asset-tab-btn active flex items-center gap-2 py-3 px-4 border-b-2 border-blue-600 text-blue-600 font-bold text-sm transition-all">
+                <i data-lucide="package-check" class="w-4 h-4"></i>
+                <span>ครุภัณฑ์ปกติ</span>
+                <span id="tabNormalCount" class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+            <button type="button" id="tabAssetsTrash" class="asset-tab-btn flex items-center gap-2 py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-rose-600 font-semibold text-sm transition-all">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>ถังขยะ / รายการที่ลบ</span>
+                <span id="tabTrashCount" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Panel Card -->
+    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="filter" class="w-4 h-4"></i>
+            </span>
+            <h3 class="text-sm font-bold text-slate-800">ค้นหาและคัดกรองข้อมูลครุภัณฑ์</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="lg:col-span-4">
+                <label for="assetSearch" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>ค้นหาครุภัณฑ์</span>
+                </label>
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="assetSearch" class="form-input pl-10 text-sm" placeholder="ค้นหาจาก รหัสครุภัณฑ์, ชื่อ, รุ่น/ยี่ห้อ, ประเภท, สถานที่ หรือผู้รับผิดชอบ...">
+                </div>
+            </div>
+            <div>
+                <label for="filterAssetType" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>ประเภทครุภัณฑ์</span>
+                </label>
+                <select id="filterAssetType" class="form-input text-sm"></select>
+            </div>
+            <div>
+                <label for="filterAssetStatus" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>สถานะการใช้งาน</span>
+                </label>
+                <select id="filterAssetStatus" class="form-input text-sm"></select>
+            </div>
+            <div>
+                <label for="filterAssetLocation" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>สถานที่ตั้ง</span>
+                </label>
+                <select id="filterAssetLocation" class="form-input text-sm"></select>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+                <span id="filteredCountBadge" class="text-xs font-bold text-slate-600 py-2">พบทั้งหมด 0 รายการ</span>
+                <button id="clearAssetFiltersBtn" type="button"
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl transition-colors flex items-center gap-1.5">
+                    <i data-lucide="filter-x" class="w-3.5 h-3.5"></i> ล้างตัวกรอง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50"></thead>
+                <tbody id="assetsTableBody" class="bg-white divide-y divide-slate-100"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div id="pagination-controls" class="flex flex-wrap justify-between items-center gap-3 text-sm bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm" style="display: none;">
+        <div class="flex items-center space-x-2">
+            <label for="itemsPerPageSelect" class="text-slate-600 text-xs font-medium">แสดง:</label>
+            <select id="itemsPerPageSelect" class="form-input p-1 text-xs" style="width: 70px; height: 32px; margin-top: 0;">
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span class="text-slate-600 text-xs">รายการต่อหน้า</span>
+        </div>
+        <div class="flex items-center space-x-2">
+            <button id="prevPageBtn" type="button"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1 disabled:opacity-40 transition-colors"
+                disabled>
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> ก่อนหน้า
+            </button>
+            <span id="pageInfo" class="font-semibold text-slate-700 text-xs px-2"></span>
+            <button id="nextPageBtn" type="button"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1 disabled:opacity-40 transition-colors"
+                disabled>
+                ถัดไป <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+</div>

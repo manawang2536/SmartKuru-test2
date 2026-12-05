@@ -1,0 +1,98 @@
+<!-- ==========================================================================
+     SmartKuru V.2.0.0 - Executive Analytics & Reports View
+     ========================================================================== -->
+<div id="reports-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span>รายงานและการจัดการ</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-blue-600 font-medium">รายงานและสถิติ</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/20">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                </span>
+                รายงานสรุปผลและสถิติครุภัณฑ์
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">วิเคราะห์สัดส่วน จำนวน มูลค่า และสถานที่ตั้งของครุภัณฑ์ในองค์กรในรูปแบบแผนภูมิสถิติ</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="printAnnualInspectionFromReportsBtn" type="button"
+                class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl shadow-sm shadow-blue-500/20 transition-all flex items-center gap-2 hover:scale-[1.02]">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i> พิมพ์รายงานตรวจนับประจำปี (สพฐ.)
+            </button>
+            <button id="printReportBtn" type="button"
+                class="bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl border border-slate-200/80 shadow-xs transition-all flex items-center gap-2 hover:scale-[1.02]">
+                <i data-lucide="printer" class="w-4 h-4 text-slate-500"></i> พิมพ์สถิติภาพรวม
+            </button>
+        </div>
+    </div>
+
+    <!-- Charts Grid (2x2) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: สัดส่วนครุภัณฑ์ตามสถานะ -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-base font-bold text-slate-800">สัดส่วนครุภัณฑ์ตามสถานะ</h3>
+                </div>
+            </div>
+            <div class="flex-1 flex items-center justify-center min-h-[260px]">
+                <canvas id="assetStatusChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Chart 2: จำนวนครุภัณฑ์ตามประเภท -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i data-lucide="bar-chart" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-base font-bold text-slate-800">จำนวนครุภัณฑ์ตามประเภท</h3>
+                </div>
+            </div>
+            <div class="flex-1 flex items-center justify-center min-h-[260px]">
+                <canvas id="assetTypeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Chart 3: มูลค่าครุภัณฑ์แยกตามประเภท -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="banknote" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-base font-bold text-slate-800">มูลค่าครุภัณฑ์แยกตามประเภท (บาท)</h3>
+                </div>
+            </div>
+            <div class="flex-1 flex items-center justify-center min-h-[260px]">
+                <canvas id="assetValueByTypeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Chart 4: จำนวนครุภัณฑ์แยกตามสถานที่ตั้ง -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-base font-bold text-slate-800">จำนวนครุภัณฑ์แยกตามสถานที่ตั้ง</h3>
+                </div>
+            </div>
+            <div class="flex-1 flex items-center justify-center min-h-[260px]">
+                <canvas id="assetLocationChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>

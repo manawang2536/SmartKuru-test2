@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทะเบียนคุมทรัพย์สิน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            color: #000000;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 18px;
+            font-size: 14pt;
+            line-height: 1.3;
+        }
+        @page {
+            size: A4 landscape;
+            margin: 10mm 12mm;
+        }
+
+        /* แถบเครื่องมือด้านบน (ซ่อนตอนพิมพ์) */
+        .print-toolbar {
+            max-width: 297mm;
+            margin: 0 auto 14px auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+            font-size: 14px;
+        }
+        .print-toolbar-title {
+            font-weight: 700;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toolbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .btn-toolbar {
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-print { background: #dc2626; color: #ffffff; }
+        .btn-print:hover { background: #b91c1c; }
+        .btn-close { background: #e2e8f0; color: #334155; }
+        .btn-close:hover { background: #cbd5e1; }
+        .icon-svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+        /* แผ่นกระดาษเอกสาร A4 แนวนอน */
+        .paper-sheet {
+            max-width: 297mm;
+            min-height: 185mm;
+            margin: 0 auto 20px auto;
+            background: #ffffff;
+            padding: 12mm 14mm;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+        }
+        .page-break-sheet {
+            page-break-before: always;
+            break-before: page;
+        }
+        .hidden-sheet {
+            display: none !important;
+        }
+
+        /* ส่วนหัวเอกสาร ทะเบียนคุมทรัพย์สิน */
+        .ledger-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .header-logo-box {
+            width: 180px;
+            display: flex;
+            align-items: center;
+        }
+        .school-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+        .ledger-title {
+            font-size: 20pt;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.15;
+        }
+        .ledger-subtitle {
+            font-size: 14pt;
+            color: #334155;
+            margin: 2px 0 0;
+        }
+        .header-org-right {
+            width: 240px;
+            text-align: left;
+            font-size: 14pt;
+            line-height: 1.3;
+        }
+        .header-org-right strong {
+            font-weight: 700;
+        }
+
+        /* แถบข้อมูลรายละเอียดครุภัณฑ์ */
+        .asset-meta-block {
+            font-size: 13.5pt;
+            line-height: 1.45;
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+        .meta-line {
+            margin-bottom: 2px;
+        }
+        .meta-line:last-child {
+            margin-bottom: 0;
+        }
+        .meta-item {
+            display: inline-block;
+            margin-right: 14px;
+        }
+        .meta-label {
+            font-weight: 700;
+        }
+        .meta-val {
+            font-weight: 400;
+        }
+        .cb-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: 3px;
+        }
+        .cb-group-label {
+            font-weight: 700;
+            min-width: 78px;
+        }
+        .cb-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .cb-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 13px;
+            height: 13px;
+            border: 1.2px solid #000000;
+            background: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .cb-other-line {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 1px dotted #334155;
+            padding: 0 4px;
+        }
+
+        /* ตารางมาตรฐาน 12 คอลัมน์ และตารางหน้า 2 */
+        table.ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13pt;
+            line-height: 1.25;
+        }
+        table.ledger-table thead {
+            display: table-header-group;
+        }
+        table.ledger-table tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        table.ledger-table th,
+        table.ledger-table td {
+            border: 1px solid #000000;
+            padding: 4px 5px;
+            vertical-align: middle;
+        }
+        table.ledger-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.15;
+        }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; font-variant-numeric: tabular-nums; }
+        .text-left { text-align: left; }
+        .row-acquisition {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        .empty-row td {
+            height: 24px;
+        }
+
+        /* หัวข้อย่อยในแผ่นที่ 2 */
+        .section-heading {
+            font-size: 15.5pt;
+            font-weight: 700;
+            margin: 12px 0 6px 0;
+            padding-left: 8px;
+            border-left: 4px solid #1e293b;
+        }
+        .section-heading.first {
+            margin-top: 6px;
+        }
+        .page-footer-note {
+            margin-top: 8px;
+            font-size: 12pt;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .paper-sheet {
+                max-width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบควบคุมการพิมพ์ (ซ่อนเมื่อพิมพ์) -->
+    <div class="print-toolbar no-print">
+        <div class="print-toolbar-title">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>ทะเบียนคุมทรัพย์สิน: <span data-field="assetHeaderLabel">-</span></span>
+        </div>
+        <div class="toolbar-controls">
+            <label class="toggle-label">
+                <input type="checkbox" id="togglePage2Checkbox" checked>
+                <span>รวมแผ่นที่ 2 (ประวัติการซ่อมบำรุง &amp; ประวัติการโอนย้าย)</span>
+            </label>
+            <button type="button" class="btn-toolbar btn-print" onclick="window.print()">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>พิมพ์ทะเบียนคุม / บันทึก PDF</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         แผ่นที่ 1 (ด้านหน้า): ทะเบียนคุมทรัพย์สิน + ตารางคำนวณค่าเสื่อมราคา 12 คอลัมน์
+         ===================================================================== -->
+    <div id="sheetPage1" class="paper-sheet">
+        <div class="ledger-header">
+            <div class="header-logo-box"></div>
+            <div class="header-center">
+                <h1 class="ledger-title">ทะเบียนคุมทรัพย์สิน</h1>
+            </div>
+            <div class="header-org-right">
+                <div><strong>ส่วนราชการ</strong> <span data-field="agencyName">-</span></div>
+                <div><strong>สังกัด</strong> <span data-field="organizationName">-</span></div>
+            </div>
+        </div>
+
+        <div class="asset-meta-block">
+            <div class="meta-line">
+                <span class="meta-item"><span class="meta-label">ประเภท</span> <span class="meta-val" data-field="assetType">-</span></span>
+                <span class="meta-item"><span class="meta-label">รหัส</span> <span class="meta-val" style="font-weight:700;" data-field="assetCode">-</span></span>
+                <span class="meta-item"><span class="meta-label">ชื่อรายการ</span> <span class="meta-val" style="font-weight:700;" data-field="assetName">-</span></span>
+                <span class="meta-item"><span class="meta-label">ลักษณะ/คุณสมบัติ</span> <span class="meta-val" data-field="specifications">-</span></span>
+                <span class="meta-item"><span class="meta-label">รุ่น/แบบ</span> <span class="meta-val" data-field="modelBrand">-</span></span>
+            </div>
+            <div class="meta-line">
+                <span class="meta-item"><span class="meta-label">สถานที่ตั้ง/หน่วยงานที่รับผิดชอบ</span> <span class="meta-val" data-field="assetLocation">-</span></span>
+                <span class="meta-item"><span class="meta-label">ผู้ดูแล</span> <span class="meta-val" data-field="assetCustodian">-</span></span>
+                <span class="meta-item"><span class="meta-label">ชื่อผู้ขาย/ผู้รับจ้าง/ผู้บริจาค</span> <span class="meta-val" data-field="sellerName">-</span></span>
+                <span class="meta-item"><span class="meta-label">ที่อยู่</span> <span class="meta-val" data-field="sellerAddress">-</span></span>
+                <span class="meta-item"><span class="meta-label">โทรศัพท์</span> <span class="meta-val" data-field="sellerPhone">-</span></span>
+            </div>
+            <div class="cb-row" id="fundTypeCheckboxRow"></div>
+            <div class="cb-row" id="acqMethodCheckboxRow"></div>
+        </div>
+
+        <table class="ledger-table">
+            <thead>
+                <tr>
+                    <th style="width: 7%;">วัน เดือน ปี</th>
+                    <th style="width: 5%;">ที่<br>เอกสาร</th>
+                    <th style="width: 26%;">รายการ</th>
+                    <th style="width: 5%;">จำนวน<br>หน่วย</th>
+                    <th style="width: 8.5%;">ราคาต่อหน่วย/<br>ชุด/กลุ่ม</th>
+                    <th style="width: 8.5%;">มูลค่ารวม</th>
+                    <th style="width: 5%;">อายุ<br>การใช้<br>งาน</th>
+                    <th style="width: 6%;">อัตราค่า<br>เสื่อม<br>ราคา</th>
+                    <th style="width: 8%;">ค่าเสื่อมราคา<br>ประจำปี</th>
+                    <th style="width: 8%;">ค่าเสื่อมราคา<br>สะสม</th>
+                    <th style="width: 8%;">มูลค่าสุทธิ</th>
+                    <th style="width: 5%;">หมายเหตุ</th>
+                </tr>
+            </thead>
+            <tbody id="depreciationLedgerBody"></tbody>
+        </table>
+
+        <div class="page-footer-note">
+            <span>พิมพ์จากระบบทะเบียนครุภัณฑ์ SmartKuru</span>
+            <span>วันที่พิมพ์: <span data-field="printedDate">-</span> &nbsp;|&nbsp; หน้า <strong id="page1NumLabel">1/2</strong></span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         แผ่นที่ 2 (ด้านหลัง): ประวัติการซ่อมบำรุงรักษาทรัพย์สิน & ประวัติการโอนย้าย
+         ===================================================================== -->
+    <div id="sheetPage2" class="paper-sheet page-break-sheet">
+        <div class="ledger-header" style="margin-bottom: 4px;">
+            <div class="header-logo-box" style="width: 120px;"></div>
+            <div class="header-center">
+                <h2 class="ledger-title" style="font-size: 18pt;">ประวัติการซ่อมบำรุงรักษาทรัพย์สิน และประวัติการโอนย้าย</h2>
+                <div class="ledger-subtitle">
+                    รหัสครุภัณฑ์: <strong data-field="assetCode">-</strong> &nbsp;|&nbsp;
+                    รายการ: <strong data-field="assetName">-</strong> &nbsp;|&nbsp;
+                    สังกัด: <span data-field="organizationName">-</span>
+                </div>
+            </div>
+            <div class="header-org-right" style="width: 120px; text-align: right; font-size: 12.5pt; color: #475569;">
+                (ด้านหลังทะเบียนคุม)
+            </div>
+        </div>
+
+        <!-- ตารางที่ 1: ประวัติการซ่อมบำรุงรักษา -->
+        <div class="section-heading first">1. ประวัติการซ่อมบำรุงรักษาทรัพย์สิน</div>
+        <table class="ledger-table">
+            <thead>
+                <tr>
+                    <th style="width: 6%;">ครั้งที่</th>
+                    <th style="width: 12%;">วัน เดือน ปี</th>
+                    <th style="width: 40%;">รายการซ่อมบำรุง / อาการชำรุด</th>
+                    <th style="width: 16%;">ผู้แจ้งซ่อม</th>
+                    <th style="width: 13%;">สถานะดำเนินการ</th>
+                    <th style="width: 13%;">จำนวนเงิน / หมายเหตุ</th>
+                </tr>
+            </thead>
+            <tbody id="repairHistoryBody"></tbody>
+        </table>
+
+        <!-- ตารางที่ 2: ประวัติการโอนย้าย / เปลี่ยนผู้รับผิดชอบ -->
+        <div class="section-heading">2. ประวัติการโอนย้ายสถานที่ตั้ง / เปลี่ยนผู้รับผิดชอบ</div>
+        <table class="ledger-table">
+            <thead>
+                <tr>
+                    <th style="width: 6%;">ครั้งที่</th>
+                    <th style="width: 13%;">วัน เดือน ปี</th>
+                    <th style="width: 24%;">สถานที่ตั้ง (เดิม → ใหม่)</th>
+                    <th style="width: 23%;">ผู้รับผิดชอบ (เดิม → ใหม่)</th>
+                    <th style="width: 21%;">เหตุผลการโอนย้าย / หมายเหตุ</th>
+                    <th style="width: 13%;">ผู้บันทึก</th>
+                </tr>
+            </thead>
+            <tbody id="transferHistoryBody"></tbody>
+        </table>
+
+        <div class="page-footer-note">
+            <span>เอกสารแนบด้านหลังทะเบียนคุมทรัพย์สิน (รหัส <span data-field="assetCode">-</span>)</span>
+            <span>วันที่พิมพ์: <span data-field="printedDate">-</span> &nbsp;|&nbsp; หน้า <strong id="page2NumLabel">2/2</strong></span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            try {
+                const raw = localStorage.getItem('SMARTKURU_PRINT_LEDGER_DATA');
+                if (!raw) return;
+                const data = JSON.parse(raw);
+
+                document.title = `ทะเบียนคุมทรัพย์สิน-${data.assetCode || ''}`;
+
+                // โลโก้โรงเรียน
+                const logoEl = document.getElementById('schoolLogoImg');
+                if (logoEl && data.orgLogo) {
+                    logoEl.style.display = 'block';
+                    logoEl.src = data.orgLogo;
+                }
+
+                // เติมข้อความทุก data-field
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    if (data[key] !== undefined && data[key] !== null && data[key] !== '') {
+                        el.textContent = data[key];
+                    }
+                });
+
+                const esc = (str) => String(str === undefined || str === null ? '' : str)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+                // สร้างแถวเช็คบ็อกซ์ "ประเภทเงิน" และ "วิธีการได้มา" ตามแบบฟอร์มมาตรฐาน สพฐ.
+                const renderCheckbox = (label, checked, extraHtml = '') => `
+                    <span class="cb-item">
+                        <span class="cb-box">${checked ? '✓' : ''}</span>
+                        <span>${esc(label)}${extraHtml}</span>
+                    </span>
+                `;
+
+                const fundRow = document.getElementById('fundTypeCheckboxRow');
+                if (fundRow) {
+                    const rawFund = String(data.purchaseFundType || '').trim();
+                    const isValidFund = rawFund && rawFund !== '-';
+                    const isNonBudget = isValidFund && /นอกงบ/.test(rawFund);
+                    const isBudget = isValidFund && !isNonBudget && /งบประมาณ/.test(rawFund);
+                    const isDonation = isValidFund && !isBudget && !isNonBudget && /บริจาค|ช่วยเหลือ/.test(rawFund);
+                    const isOtherFund = isValidFund && !isBudget && !isNonBudget && !isDonation;
+                    const otherFundVal = isOtherFund ? rawFund.replace(/^อื่น\s*ๆ\s*[:\-]?\s*/, '').trim() : '';
+
+                    fundRow.innerHTML = `
+                        <span class="cb-group-label">ประเภทเงิน</span>
+                        ${renderCheckbox('เงินงบประมาณ', isBudget)}
+                        ${renderCheckbox('เงินนอกงบประมาณ', isNonBudget)}
+                        ${renderCheckbox('เงินบริจาค/เงินช่วยเหลือ', isDonation)}
+                        ${renderCheckbox('อื่น ๆ', isOtherFund, ` <span class="cb-other-line">${esc(otherFundVal)}</span>`)}
+                    `;
+                }
+
+                const acqRow = document.getElementById('acqMethodCheckboxRow');
+                if (acqRow) {
+                    const rawAcq = String(data.acquisitionMethod || '').trim();
+                    const isValidAcq = rawAcq && rawAcq !== '-';
+                    const baseMethods = ['ตกลงราคา', 'สอบราคา', 'ประกวดราคา', 'วิธีพิเศษ', 'รับบริจาค'];
+                    let matchedAny = false;
+                    let html = '<span class="cb-group-label">วิธีการได้มา</span>';
+                    baseMethods.forEach(m => {
+                        const hit = isValidAcq && (rawAcq === m || rawAcq.includes(m));
+                        if (hit) matchedAny = true;
+                        html += renderCheckbox(m, hit);
+                    });
+                    if (isValidAcq && !matchedAny) {
+                        html += renderCheckbox(rawAcq, true);
+                    }
+                    acqRow.innerHTML = html;
+                }
+
+                // แปลงวันที่เป็นรูปแบบไทยย่อ เช่น "11 พ.ย. 69" (รองรับทั้ง DD/MM/YYYY พ.ศ., DD/MM/YYYY ค.ศ. และ ISO)
+                const THAI_SHORT_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+                const formatShortThaiDate = (val) => {
+                    if (!val) return '';
+                    const s = String(val).trim();
+                    if (!s || s === '-') return s;
+                    // แปลงเลขไทยเป็นอารบิกชั่วคราวก่อนแยกส่วน
+                    const normalized = s.replace(/[๐-๙]/g, d => String('๐๑๒๓๔๕๖๗๘๙'.indexOf(d)));
+                    // รูปแบบ DD/MM/YYYY (เช่น 01/07/2568 หรือ 30/09/2568)
+                    const slashMatch = normalized.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+                    if (slashMatch) {
+                        const day = parseInt(slashMatch[1], 10);
+                        const monthIdx = parseInt(slashMatch[2], 10) - 1;
+                        let year = parseInt(slashMatch[3], 10);
+                        if (year < 100) year += 2500;
+                        else if (year < 2400) year += 543;
+                        if (monthIdx >= 0 && monthIdx < 12) {
+                            return `${day} ${THAI_SHORT_MONTHS[monthIdx]} ${String(year).slice(-2)}`;
+                        }
+                    }
+                    // รูปแบบ YYYY-MM-DD หรือ ISO Date
+                    const isoMatch = normalized.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+                    if (isoMatch) {
+                        let year = parseInt(isoMatch[1], 10);
+                        if (year < 2400) year += 543;
+                        const monthIdx = parseInt(isoMatch[2], 10) - 1;
+                        const day = parseInt(isoMatch[3], 10);
+                        if (monthIdx >= 0 && monthIdx < 12) {
+                            return `${day} ${THAI_SHORT_MONTHS[monthIdx]} ${String(year).slice(-2)}`;
+                        }
+                    }
+                    return s;
+                };
+
+                // 1. เติมตารางค่าเสื่อมราคา 12 คอลัมน์ (แผ่นที่ 1)
+                const depTbody = document.getElementById('depreciationLedgerBody');
+                const rows = Array.isArray(data.depreciationTable) ? data.depreciationTable : [];
+                if (depTbody) {
+                    let html = rows.map((r, idx) => `
+                        <tr class="${idx === 0 ? 'row-acquisition' : ''}">
+                            <td class="text-center" style="white-space:nowrap;">${esc(formatShortThaiDate(r.date))}</td>
+                            <td class="text-center">${esc(r.docNo || '')}</td>
+                            <td class="text-left" style="white-space:nowrap;">${esc(r.description || '')}</td>
+                            <td class="text-center">${esc(r.quantity || '')}</td>
+                            <td class="text-right">${esc(r.itemValue || '')}</td>
+                            <td class="text-right">${esc(r.totalValue || '')}</td>
+                            <td class="text-center" style="white-space:nowrap;">${esc(r.usefulLife || '')}</td>
+                            <td class="text-center" style="white-space:nowrap;">${esc(r.rate || '')}</td>
+                            <td class="text-right">${esc(r.annualDepreciation || '')}</td>
+                            <td class="text-right">${esc(r.accumulated || '')}</td>
+                            <td class="text-right" style="font-weight:700;">${esc(r.netBookValue || '')}</td>
+                            <td class="text-left">${esc(r.remarks || '')}</td>
+                        </tr>
+                    `).join('');
+
+                    // เติมแถวว่างเพิ่มให้ตารางดูสมดุลเมื่อมีรายการน้อย
+                    const minDepRows = 8;
+                    for (let i = rows.length; i < minDepRows; i++) {
+                        html += '<tr class="empty-row"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+                    }
+                    depTbody.innerHTML = html;
+                }
+
+                // 2. เติมตารางประวัติการซ่อมบำรุง (แผ่นที่ 2)
+                const repTbody = document.getElementById('repairHistoryBody');
+                const repairs = Array.isArray(data.repairHistory) ? data.repairHistory : [];
+                if (repTbody) {
+                    let html = repairs.map((r, idx) => `
+                        <tr>
+                            <td class="text-center">${idx + 1}</td>
+                            <td class="text-center" style="white-space:nowrap;">${esc(formatShortThaiDate(r.date) || '-')}</td>
+                            <td class="text-left">${esc(r.description || '-')}</td>
+                            <td class="text-left">${esc(r.reporter || '-')}</td>
+                            <td class="text-center">${esc(r.status || '-')}</td>
+                            <td class="text-left">${esc(r.note || '')}</td>
+                        </tr>
+                    `).join('');
+
+                    const minRepRows = Math.max(5, repairs.length);
+                    for (let i = repairs.length; i < minRepRows; i++) {
+                        html += '<tr class="empty-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+                    }
+                    repTbody.innerHTML = html;
+                }
+
+                // 3. เติมตารางประวัติการโอนย้าย (แผ่นที่ 2)
+                const trTbody = document.getElementById('transferHistoryBody');
+                const transfers = Array.isArray(data.transferHistory) ? data.transferHistory : [];
+                if (trTbody) {
+                    let html = transfers.map((t, idx) => `
+                        <tr>
+                            <td class="text-center">${idx + 1}</td>
+                            <td class="text-center" style="white-space:nowrap;">${esc(formatShortThaiDate(t.date) || '-')}</td>
+                            <td class="text-left">${esc(t.locationChange || '-')}</td>
+                            <td class="text-left">${esc(t.custodianChange || '-')}</td>
+                            <td class="text-left">${esc(t.reason || '-')}</td>
+                            <td class="text-left">${esc(t.operator || '-')}</td>
+                        </tr>
+                    `).join('');
+
+                    const minTrRows = Math.max(5, transfers.length);
+                    for (let i = transfers.length; i < minTrRows; i++) {
+                        html += '<tr class="empty-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+                    }
+                    trTbody.innerHTML = html;
+                }
+
+                // แปลงรูปแบบตัวเลข (ไทย / อารบิก) ตามการตั้งค่าระบบขององค์กร
+                const numberFormat = (localStorage.getItem('SMARTKURU_NUMBER_FORMAT') || 'arabic').toLowerCase();
+                const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+                const convertDigits = (text) => {
+                    if (!text) return text;
+                    if (numberFormat === 'thai') {
+                        return text.replace(/[0-9]/g, d => thaiDigits[Number(d)]);
+                    }
+                    return text.replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+                };
+
+                // อัปเดตเลขหน้า (เช่น 1/2, 2/2 หรือ 1/1 เมื่อซ่อนแผ่นที่ 2)
+                const updatePageNumbers = () => {
+                    const includePage2 = !toggleCb || toggleCb.checked;
+                    const totalPages = includePage2 ? 2 : 1;
+                    const p1 = document.getElementById('page1NumLabel');
+                    const p2 = document.getElementById('page2NumLabel');
+                    if (p1) p1.textContent = convertDigits(`1/${totalPages}`);
+                    if (p2) p2.textContent = convertDigits(`2/${totalPages}`);
+                };
+
+                // Toggle แสดง/ซ่อนแผ่นที่ 2
+                const toggleCb = document.getElementById('togglePage2Checkbox');
+                const sheet2 = document.getElementById('sheetPage2');
+                if (toggleCb && sheet2) {
+                    toggleCb.addEventListener('change', function () {
+                        sheet2.classList.toggle('hidden-sheet', !this.checked);
+                        updatePageNumbers();
+                    });
+                }
+
+                // แปลงวันที่พิมพ์ท้ายหน้าเป็นรูปแบบไทยย่อด้วย
+                document.querySelectorAll('[data-field="printedDate"]').forEach(el => {
+                    el.textContent = formatShortThaiDate(el.textContent);
+                });
+
+                document.querySelectorAll('.paper-sheet').forEach(sheet => {
+                    const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT, null);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        const parentTag = node.parentElement ? node.parentElement.tagName : '';
+                        if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+                        if (node.nodeValue && /[0-9๐-๙]/.test(node.nodeValue)) {
+                            node.nodeValue = convertDigits(node.nodeValue);
+                        }
+                    }
+                });
+                updatePageNumbers();
+
+                // พิมพ์อัตโนมัติเมื่อเปิดจากปุ่มพิมพ์ในระบบ (?autoprint=1)
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('autoprint') === '1') {
+                    window.addEventListener('load', function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 450);
+                    });
+                }
+            } catch (err) {
+                console.error('Error rendering asset ledger print:', err);
+            }
+        })();
+    </script>
+</body>
+</html>

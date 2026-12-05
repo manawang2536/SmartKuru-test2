@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartKuru - ระบบบันทึกข้อมูลครุภัณฑ์ V.3.0.0</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2897/2897785.png">
+
+    <!-- PWA & Mobile Web App Meta -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SmartKuru">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Sarabun & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css?v=4.0">
+
+    <!-- Core Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.20.0/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.20.0/localization/messages_th.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ส่วนหน้าแรก (Public View) และหน้าเข้าสู่ระบบ (Login View) โหลดจาก components/public-login.html -->
+    <div id="public-login-container"></div>
+
+    <!-- ส่วนแอปพลิเคชันหลักหลังเข้าสู่ระบบ -->
+    <div id="app-view" class="hidden h-screen w-full flex overflow-hidden">
+        <!-- แถบเมนูด้านซ้าย (Sidebar) โหลดจาก components/sidebar.html -->
+        <div id="sidebar-container" class="flex-shrink-0"></div>
+
+        <!-- พื้นที่เนื้อหาหลัก -->
+        <div class="flex-1 flex flex-col h-screen min-w-0 bg-slate-50 overflow-hidden">
+            <!-- แถบเมนูด้านบน (Desktop & Mobile Top Header) -->
+            <header id="top-bar" class="bg-white border-b border-slate-200/80 px-6 py-3.5 flex items-center justify-between shadow-sm sticky top-0 z-30">
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-button" type="button" title="ย่อ / ขยายแถบเมนูด้านซ้าย"
+                        class="text-slate-600 hover:text-blue-600 p-1.5 rounded-lg hover:bg-blue-50 border border-transparent hover:border-blue-200/60 transition-colors">
+                        <i data-lucide="panel-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-blue-600 hidden md:block"></div>
+                        <h2 id="top-bar-title" class="text-base font-semibold text-slate-800">ภาพรวมระบบ</h2>
+                        <span id="top-bar-org" class="hidden sm:inline-block text-xs bg-slate-100 text-slate-600 font-medium px-2.5 py-1 rounded-full border border-slate-200 ml-1"></span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 text-sm text-slate-500">
+                    <div id="top-bar-date" class="hidden lg:flex items-center gap-1.5 text-xs text-slate-500">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                        <span></span>
+                    </div>
+                    <div class="h-4 w-px bg-slate-200 hidden lg:block"></div>
+                    <button id="installAppBtn" type="button" title="ติดตั้งแอป SmartKuru ลงบนเครื่องหรือหน้าจอหลัก"
+                        class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/20 transition-all">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">ติดตั้งแอป</span>
+                    </button>
+                    <button id="syncDataBtn" type="button" title="ซิงค์ข้อมูลล่าสุดจาก Google Sheets"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 border border-slate-200 hover:border-blue-200 transition-all">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">ซิงค์ข้อมูล</span>
+                    </button>
+                    <div id="networkStatusBadge" class="flex items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span> ออนไลน์
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- พื้นหลังทึบเวลาเปิดเมนูบนมือถือ -->
+            <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden transition-opacity"></div>
+
+            <!-- พื้นที่แสดงหน้าจอของแต่ละเมนู โหลดจาก views/*.html -->
+            <main id="main-views-container" class="flex-1 p-6 lg:p-8 overflow-y-auto"></main>
+
+            <!-- Dynamic School Footer (App Shell) -->
+            <footer id="appSchoolFooter" class="bg-white/80 border-t border-slate-200/80 px-6 py-2.5 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+                <span class="font-semibold text-slate-600">ระบบทะเบียนครุภัณฑ์ดิจิทัล SmartKuru</span>
+            </footer>
+        </div>
+    </div>
+
+    <!-- หน้าต่าง Pop-up ฟอร์มกลาง โหลดจาก components/modal.html -->
+    <div id="modal-container"></div>
+
+    <!-- Core Application Scripts (แกนหลักของระบบ) -->
+    <script src="js/utils.js?v=5.5"></script>
+    <script src="js/config.js?v=5.12"></script>
+    <script src="js/menu.js?v=5.21"></script>
+    <script src="js/api.js?v=5.23"></script>
+    <script src="js/ui.js?v=5.12"></script>
+
+    <!-- Modular View Controllers (แยกไฟล์ JavaScript ตามแต่ละหน้าจอ) -->
+    <script src="js/views/dashboard.js?v=5.14"></script>
+    <script src="js/views/profile.js?v=5.0"></script>
+    <script src="js/views/asset-management.js?v=5.0"></script>
+    <script src="js/views/transfer-history.js?v=5.5"></script>
+    <script src="js/views/generic-management.js?v=5.0"></script>
+    <script src="js/views/asset-inspection.js?v=5.13"></script>
+    <script src="js/views/borrow-return.js?v=5.5"></script>
+    <script src="js/views/maintenance-pm.js?v=5.12"></script>
+    <script src="js/views/disposal-report.js?v=5.0"></script>
+    <script src="js/views/depreciation.js?v=5.6"></script>
+    <script src="js/views/qr-code-print.js?v=5.0"></script>
+    <script src="js/views/reports.js?v=5.0"></script>
+    <script src="js/views/audit-logs.js?v=5.1"></script>
+    <script src="js/views/settings.js?v=5.23"></script>
+
+    <!-- Scanner & App Bootstrapper -->
+    <script src="js/scanner.js?v=5.0"></script>
+    <script src="js/loader.js?v=5.12"></script>
+
+    <!-- PWA & Network Status Manager -->
+    <script>
+        // 1. ลงทะเบียน Service Worker สำหรับการทำงานแบบ PWA และ Offline Shell
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+                    .catch(err => console.warn('Service Worker registration failed:', err));
+            });
+        }
+
+        // 2. จัดการปุ่มติดตั้งแอป (PWA Install Prompt)
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            $('#installAppBtn').removeClass('hidden');
+        });
+
+        $(document).on('click', '#installAppBtn', async function () {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    $('#installAppBtn').addClass('hidden');
+                }
+                deferredInstallPrompt = null;
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            $('#installAppBtn').addClass('hidden');
+            deferredInstallPrompt = null;
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'ติดตั้ง SmartKuru เรียบร้อยแล้ว',
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+            }
+        });
+
+        // 3. ตรวจจับและอัปเดตสถานะ ออนไลน์ / ออฟไลน์ บน Top Bar แบบ Real-time
+        function updateNetworkStatusDisplay() {
+            const isOnline = navigator.onLine;
+            const $badge = $('#networkStatusBadge');
+            if (isOnline) {
+                $badge.html(`
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span> ออนไลน์
+                    </span>
+                `);
+            } else {
+                $badge.html(`
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-300 shadow-sm animate-pulse" title="กำลังใช้งานแบบออฟไลน์">
+                        <span class="w-1.5 h-1.5 mr-1.5 bg-amber-500 rounded-full"></span> ออฟไลน์
+                    </span>
+                `);
+            }
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        }
+
+        window.addEventListener('online', updateNetworkStatusDisplay);
+        window.addEventListener('offline', updateNetworkStatusDisplay);
+        $(document).ready(updateNetworkStatusDisplay);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบแจ้งซ่อมและใบส่งมอบงานซ่อมบำรุง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           สไตล์แบบฟอร์มใบแจ้งซ่อม / ใบส่งมอบงานซ่อม (สามารถปรับแต่งได้อิสระ)
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            color: #1e293b;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        /* แถบเครื่องมือด้านบน (ซ่อนอัตโนมัติตอนพิมพ์) */
+        .print-toolbar {
+            max-width: 210mm;
+            margin: 0 auto 14px auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+
+        .print-toolbar-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-toolbar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-toolbar {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-print {
+            background: #7c3aed;
+            color: #ffffff;
+        }
+
+        .btn-print:hover {
+            background: #6d28d9;
+        }
+
+        .btn-close {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-close:hover {
+            background: #cbd5e1;
+        }
+
+        /* แผ่นกระดาษเอกสาร */
+        .page-sheet {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 12mm 15mm;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .page-sheet.is-half {
+            padding: 10mm 12mm;
+            font-size: 13px;
+        }
+
+        .sheet-container {
+            max-width: 100%;
+            margin: 0 auto;
+            border: 2px solid #1e293b;
+            border-radius: 8px;
+            padding: 20px 24px;
+        }
+
+        .page-sheet.is-half .sheet-container {
+            border-color: #334155;
+            padding: 14px 18px;
+        }
+
+        /* ส่วนหัวเอกสาร */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        .header-table td {
+            vertical-align: middle;
+        }
+
+        .logo-cell {
+            width: 75px;
+        }
+
+        .page-sheet.is-half .logo-cell {
+            width: 58px;
+        }
+
+        .logo-img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .page-sheet.is-half .logo-img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .org-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .page-sheet.is-half .org-title {
+            font-size: 16px;
+        }
+
+        .org-sub {
+            font-size: 13px;
+            color: #475569;
+            margin: 2px 0 0;
+        }
+
+        .page-sheet.is-half .org-sub {
+            font-size: 12px;
+        }
+
+        .doc-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #4338ca;
+            margin: 4px 0 0;
+        }
+
+        .page-sheet.is-half .doc-title {
+            font-size: 15px;
+        }
+
+        .doc-badge-box {
+            text-align: right;
+        }
+
+        .doc-no {
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e1b4b;
+            background: #ede9fe;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            border: 1px solid #c4b5fd;
+        }
+
+        .page-sheet.is-half .doc-no {
+            font-size: 13px;
+        }
+
+        /* หัวข้อแต่ละส่วนและตารางข้อมูล */
+        .section-head {
+            font-weight: 800;
+            font-size: 14px;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 5px 8px;
+            border: 1px solid #c7d2fe;
+            margin-top: 10px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .page-sheet.is-half .section-head {
+            font-size: 13px;
+        }
+
+        .info-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        .info-grid th,
+        .info-grid td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+        }
+
+        .page-sheet.is-half .info-grid th,
+        .page-sheet.is-half .info-grid td {
+            padding: 6px 8px;
+        }
+
+        .info-grid th {
+            background: #f8fafc;
+            font-weight: 700;
+            width: 22%;
+            text-align: left;
+            color: #334155;
+        }
+
+        .tech-note-cell {
+            height: 36px;
+        }
+
+        .page-sheet.is-half .tech-note-cell {
+            height: 26px;
+        }
+
+        /* กล่อง QR Code สำหรับช่างหน้างาน */
+        .qr-scan-card {
+            background: #f8fafc;
+            border: 1.5px dashed #6366f1;
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        .qr-img {
+            width: 90px;
+            height: 90px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .page-sheet.is-half .qr-img {
+            width: 75px;
+            height: 75px;
+        }
+
+        .qr-text-bold {
+            font-weight: 800;
+            font-size: 14px;
+            color: #312e81;
+        }
+
+        .page-sheet.is-half .qr-text-bold {
+            font-size: 13px;
+        }
+
+        .qr-text-sub {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .page-sheet.is-half .qr-text-sub {
+            font-size: 11px;
+        }
+
+        /* ตารางลงลายมือชื่อ 3 ฝ่าย */
+        .sign-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .sign-table td {
+            width: 33.33%;
+            padding: 4px;
+            vertical-align: top;
+        }
+
+        /* รอยประเส้นตัด (แสดงเฉพาะขนาดครึ่ง A4) */
+        .cut-guide {
+            display: none;
+            margin-top: 16px;
+            border-top: 2px dashed #94a3b8;
+            padding-top: 8px;
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .page-sheet.is-half .cut-guide {
+            display: block;
+        }
+
+        /* ตั้งค่าเฉพาะตอนสั่งพิมพ์ / บันทึก PDF */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-sheet {
+                max-width: 100%;
+                margin: 0;
+                padding: 10mm 12mm;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .page-sheet.is-half {
+                padding: 6mm 8mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบปุ่มสั่งพิมพ์ (ซ่อนอัตโนมัติเมื่อพิมพ์หรือบันทึก PDF) -->
+    <div class="print-toolbar no-print">
+        <div class="print-toolbar-title">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>ตัวอย่างเอกสาร: ใบแจ้งซ่อม / ใบส่งมอบงาน (<span data-field="workOrderNo">WO-0000</span>)</span>
+        </div>
+        <div class="print-toolbar-actions">
+            <button type="button" class="btn-toolbar btn-print" onclick="window.print()">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>พิมพ์ใบงาน / บันทึก PDF</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- เนื้อหาเอกสารหลัก -->
+    <div id="pageSheet" class="page-sheet">
+        <div class="sheet-container">
+
+            <!-- ส่วนหัวเอกสาร -->
+            <table class="header-table">
+                <tr>
+                    <td class="logo-cell">
+                        <img id="schoolLogoImg" src="https://cdn-icons-png.flaticon.com/512/2897/2897785.png" class="logo-img" alt="โลโก้โรงเรียน" onerror="this.style.display='none';">
+                    </td>
+                    <td>
+                        <div class="org-title" data-field="orgName">โรงเรียนบ้านประถมศึกษา</div>
+                        <div class="org-sub" data-field="orgSubtitle">สำนักงานเขตพื้นที่การศึกษาประถมศึกษา</div>
+                        <div class="doc-title">ใบแจ้งซ่อมและใบส่งมอบงานซ่อมบำรุงพัสดุ / ครุภัณฑ์</div>
+                    </td>
+                    <td class="doc-badge-box">
+                        <div class="doc-no" data-field="workOrderNo">WO-2569-0001</div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                            วันที่แจ้ง: <strong data-field="thaiDate">-</strong>
+                        </div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                            สถานะ: <strong style="color: #4338ca;" data-field="status">รอดำเนินการ</strong>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- ส่วนที่ 1: ข้อมูลพัสดุ/ครุภัณฑ์ -->
+            <div class="section-head">ส่วนที่ 1: รายละเอียดครุภัณฑ์ / อุปกรณ์ที่ส่งซ่อม</div>
+            <table class="info-grid">
+                <tr>
+                    <th>รหัสครุภัณฑ์:</th>
+                    <td style="font-weight: 700; color: #1e40af;" data-field="assetId">-</td>
+                    <th>ชื่อรายการ / พัสดุ:</th>
+                    <td style="font-weight: 700;" data-field="assetName">-</td>
+                </tr>
+                <tr>
+                    <th>สถานที่ตั้งเดิม:</th>
+                    <td data-field="assetLocation">-</td>
+                    <th>ยี่ห้อ / รุ่น / สเปก:</th>
+                    <td data-field="modelBrand">-</td>
+                </tr>
+                <tr>
+                    <th>ผู้แจ้งซ่อม:</th>
+                    <td data-field="reporter">-</td>
+                    <th>ผู้ดูแล / รับผิดชอบ:</th>
+                    <td data-field="assetCustodian">-</td>
+                </tr>
+                <tr>
+                    <th>อาการชำรุด / ปัญหา:</th>
+                    <td colspan="3" style="color: #b91c1c; font-weight: 600; background: #fff5f5;" data-field="cleanDescription">-</td>
+                </tr>
+            </table>
+
+            <!-- กล่อง QR Code สำหรับช่างสแกนหน้างาน -->
+            <div class="qr-scan-card">
+                <img id="qrCodeImg" src="" class="qr-img" alt="Scan QR">
+                <div>
+                    <div class="qr-text-bold" style="display: inline-flex; align-items: center; gap: 6px;">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                        <span>สแกน QR Code นี้ด้วยโทรศัพท์มือถือ เพื่ออัปเดตงานซ่อมทันที</span>
+                    </div>
+                    <div class="qr-text-sub">เมื่อช่างหรือผู้ตรวจหน้างานสแกน QR Code นี้ ระบบจะเปิดหน้าใบงานนี้โดยตรง สามารถเปลี่ยนสถานะ (กำลังซ่อม/เสร็จสิ้น) ถ่ายรูปชิ้นงาน และบันทึกผลได้ทันทีโดยไม่ต้องค้นหา</div>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 2: บันทึกของช่างและการตรวจรับ -->
+            <div class="section-head">ส่วนที่ 2: บันทึกผลการซ่อมบำรุง (สำหรับช่างหน้างาน / ผู้รับจ้าง)</div>
+            <table class="info-grid" style="margin-bottom: 8px;">
+                <tr>
+                    <th style="width: 25%;">สาเหตุความชำรุด:</th>
+                    <td colspan="3" class="tech-note-cell"></td>
+                </tr>
+                <tr>
+                    <th>การซ่อมแซม / อะไหล่:</th>
+                    <td colspan="3" class="tech-note-cell"></td>
+                </tr>
+                <tr>
+                    <th>ผลการทดสอบการใช้งาน:</th>
+                    <td>[ &nbsp; ] ซ่อมเรียบร้อย ใช้งานได้ปกติ &nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] ซ่อมไม่ได้</td>
+                    <th>ค่าใช้จ่ายรวม (ถ้ามี):</th>
+                    <td style="width: 25%;">.................................... บาท</td>
+                </tr>
+            </table>
+
+            <!-- ส่วนที่ 3: ลงลายมือชื่อ 3 ฝ่าย -->
+            <table class="sign-table">
+                <tr>
+                    <td>
+                        <div>ลงชื่อ....................................................ผู้ส่งซ่อม</div>
+                        <div style="margin-top: 3px;">(....................................................)</div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">วันที่ ......./......./...........</div>
+                    </td>
+                    <td>
+                        <div>ลงชื่อ....................................................ช่างผู้ซ่อม</div>
+                        <div style="margin-top: 3px;">(....................................................)</div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">วันที่ ......./......./...........</div>
+                    </td>
+                    <td>
+                        <div>ลงชื่อ....................................................ผู้ตรวจรับ</div>
+                        <div style="margin-top: 3px;">(....................................................)</div>
+                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">วันที่ ......./......./...........</div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- รอยประเส้นตัด (แสดงอัตโนมัติเมื่อเลือกขนาดครึ่ง A4) -->
+            <div class="cut-guide" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                <span>---------------- ตัดหรือพับตามรอยประนี้เพื่อแนบติดไปกับเครื่องหรืออุปกรณ์ที่ส่งซ่อม ----------------</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- สคริปต์ดึงข้อมูลใบแจ้งซ่อมที่ส่งมาจากระบบ SmartKuru มาเติมลงในแบบฟอร์มอัตโนมัติ -->
+    <script>
+        (function () {
+            try {
+                const raw = localStorage.getItem('SMARTKURU_PRINT_WORK_ORDER_DATA');
+                if (!raw) return;
+
+                const data = JSON.parse(raw);
+
+                // ตั้งชื่อแท็บเอกสาร
+                document.title = `ใบแจ้งซ่อม-${data.workOrderNo || ''}`;
+
+                // ตั้งค่าขนาด A4 เต็มแผ่น หรือ ครึ่ง A4 (A5)
+                const sheetEl = document.getElementById('pageSheet');
+                if (sheetEl && data.size === 'half') {
+                    sheetEl.classList.add('is-half');
+                }
+
+                // แสดงโลโก้โรงเรียน
+                const logoEl = document.getElementById('schoolLogoImg');
+                if (logoEl && data.orgLogo) {
+                    logoEl.src = data.orgLogo;
+                }
+
+                // แสดงภาพ QR Code
+                const qrEl = document.getElementById('qrCodeImg');
+                if (qrEl && data.qrDataUrl) {
+                    qrEl.src = data.qrDataUrl;
+                }
+
+                // เติมข้อความทุกฟิลด์ที่มี data-field
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    if (data[key] !== undefined && data[key] !== null && data[key] !== '') {
+                        el.textContent = data[key];
+                    }
+                });
+
+                // แปลงรูปแบบตัวเลข (ไทย / อารบิก) ตามการตั้งค่าระบบขององค์กร
+                const numberFormat = (localStorage.getItem('SMARTKURU_NUMBER_FORMAT') || 'arabic').toLowerCase();
+                if (sheetEl) {
+                    const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+                    const convertDigits = (text) => {
+                        if (!text) return text;
+                        if (numberFormat === 'thai') {
+                            return text.replace(/[0-9]/g, d => thaiDigits[Number(d)]);
+                        }
+                        return text.replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+                    };
+                    const walker = document.createTreeWalker(sheetEl, NodeFilter.SHOW_TEXT, null);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        const parentTag = node.parentElement ? node.parentElement.tagName : '';
+                        if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+                        if (node.nodeValue && /[0-9๐-๙]/.test(node.nodeValue)) {
+                            node.nodeValue = convertDigits(node.nodeValue);
+                        }
+                    }
+                }
+
+                // สั่งพิมพ์อัตโนมัติเมื่อเปิดจากปุ่มพิมพ์ในระบบ (?autoprint=1)
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('autoprint') === '1') {
+                    window.addEventListener('load', function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 500);
+                    });
+                }
+            } catch (err) {
+                console.error('Error populating work order print:', err);
+            }
+        })();
+    </script>
+</body>
+</html>

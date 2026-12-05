@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#1e3a8a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background Rounded Rect -->
+  <rect width="512" height="512" rx="128" fill="url(#bg)"/>
+
+  <!-- Inner Soft Glow -->
+  <circle cx="256" cy="180" r="160" fill="#ffffff" opacity="0.12"/>
+
+  <!-- 3D Isometric Cube Package Icon -->
+  <g filter="url(#shadow)" transform="translate(0, 10)">
+    <!-- Top Face -->
+    <polygon points="256,120 376,190 256,260 136,190" fill="url(#cubeTop)"/>
+    <!-- Left Face -->
+    <polygon points="136,190 256,260 256,380 136,310" fill="url(#cubeLeft)"/>
+    <!-- Right Face -->
+    <polygon points="256,260 376,190 376,310 256,380" fill="url(#cubeRight)"/>
+    <!-- Center Dividing Seams -->
+    <line x1="256" y1="260" x2="256" y2="380" stroke="#1e40af" stroke-width="4" stroke-linecap="round"/>
+    <line x1="256" y1="260" x2="136" y2="190" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3"/>
+    <line x1="256" y1="260" x2="376" y2="190" stroke="#1e40af" stroke-opacity="0.4" stroke-width="3"/>
+
+    <!-- Small Checkmark Badge in Center -->
+    <circle cx="256" cy="260" r="28" fill="#10b981"/>
+    <path d="M246,260 L253,267 L267,253" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

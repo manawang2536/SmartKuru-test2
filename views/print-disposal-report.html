@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงานพัสดุและครุภัณฑ์ที่ชำรุด เสื่อมสภาพ เพื่อดำเนินการจำหน่าย</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* มาตรฐานกระดาษราชการไทย (บันทึกข้อความ A4 แนวตั้ง | บัญชีแนบท้าย A4 แนวนอน) */
+        @page {
+            size: A4 portrait;
+            margin: 15mm 20mm 20mm 30mm;
+        }
+
+        @page portraitPage {
+            size: A4 portrait;
+            margin: 15mm 20mm 20mm 30mm;
+        }
+
+        @page landscapePage {
+            size: A4 landscape;
+            margin: 12mm 14mm 12mm 14mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            color: #000000;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            font-size: 16pt;
+            line-height: 1.35;
+        }
+
+        /* แถบเครื่องมือด้านบน (ซ่อนตอนสั่งพิมพ์) */
+        .print-toolbar {
+            max-width: 297mm;
+            margin: 0 auto 14px auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+
+        .print-toolbar-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-toolbar {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-mode {
+            background: #f1f5f9;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+
+        .btn-mode.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+
+        .btn-print {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-print:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-close {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        /* แผ่นกระดาษเอกสาร: แยกแผ่นแนวตั้ง (บันทึกข้อความ) และแผ่นแนวนอน (ตารางบัญชี) */
+        .paper-wrapper {
+            margin: 0 auto 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .memo-page-wrapper {
+            page: portraitPage;
+            max-width: 210mm;
+            min-height: 297mm;
+            padding: 15mm 20mm 20mm 30mm;
+        }
+
+        .ledger-page-wrapper {
+            page: landscapePage;
+            page-break-before: always;
+            break-before: page;
+            max-width: 297mm;
+            padding: 12mm 14mm;
+        }
+
+        .ledger-page-wrapper.no-page-break {
+            page-break-before: auto;
+            break-before: auto;
+        }
+
+        /* ==============================================================
+           ส่วนที่ 1: บันทึกข้อความ (มาตรฐานราชการไทย TH SarabunPSK / New)
+           - ตราครุฑสูง 1.5 ซม. | คำว่า "บันทึกข้อความ" 29 pt ตัวหนา
+           - หัวข้อ ส่วนราชการ/ที่/วันที่/เรื่อง 20 pt ตัวหนา | เนื้อความ 16 pt ปกติ
+           - ย่อหน้า 2.5 ซม. (25mm)
+           ============================================================== */
+        .memo-section {
+            width: 100%;
+            margin: 0 auto;
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            font-size: 16pt;
+            line-height: 1.35;
+            color: #000000;
+        }
+
+        .memo-top-row {
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+            margin-bottom: 6px;
+            min-height: 16mm;
+        }
+
+        .memo-garuda {
+            height: 15mm;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .memo-heading {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -2px;
+            font-size: 29pt;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .memo-meta-row {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 2px;
+            font-size: 16pt;
+        }
+
+        .memo-label-header {
+            font-size: 20pt;
+            font-weight: 700;
+            margin-right: 8px;
+            white-space: nowrap;
+            line-height: 1.25;
+        }
+
+        .memo-label {
+            font-size: 16pt;
+            font-weight: 700;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        .memo-split-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 2px;
+            font-size: 16pt;
+        }
+
+        .memo-split-left {
+            flex: 1;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .memo-split-right {
+            flex: 1;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .memo-divider {
+            border: none;
+            border-top: 1.5pt solid #000000;
+            margin: 4px 0 8px 0;
+        }
+
+        .memo-attachments {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            font-size: 16pt;
+        }
+
+        .memo-attachments-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .memo-paragraph {
+            text-indent: 25mm;
+            text-align: justify;
+            margin: 0 0 8px 0;
+            font-size: 16pt;
+        }
+
+        .memo-closing {
+            text-indent: 25mm;
+            margin: 10px 0 28px 0;
+            font-size: 16pt;
+        }
+
+        .memo-signature {
+            width: 48%;
+            margin-left: auto;
+            text-align: center;
+            font-size: 16pt;
+            line-height: 1.35;
+        }
+
+        /* การแบ่งหน้า (ขึ้นหน้า 2 สำหรับบัญชีรายการแนบท้าย) */
+        .section-page-break {
+            page-break-before: always;
+            break-before: page;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 2px dashed #cbd5e1;
+        }
+
+        .section-page-break.no-page-break {
+            page-break-before: auto;
+            break-before: auto;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        /* ==============================================================
+           ส่วนที่ 2: ตารางบัญชีรายการพัสดุชำรุด เสื่อมสภาพ พร้อมรูปภาพ (A4 แนวนอน)
+           ============================================================== */
+        .disposal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            font-size: 14pt;
+            line-height: 1.25;
+        }
+
+        .disposal-table thead {
+            display: table-header-group;
+        }
+
+        .disposal-table tr {
+            page-break-inside: avoid;
+        }
+
+        .disposal-table tr.repeat-title-row th {
+            border: none !important;
+            background: #ffffff !important;
+            padding: 0 0 8px 0 !important;
+            text-align: center !important;
+        }
+
+        .ledger-main-title {
+            font-size: 18pt;
+            font-weight: 700;
+            color: #000000;
+            margin: 0 0 2px 0;
+        }
+
+        .ledger-sub-title {
+            font-size: 14pt;
+            font-weight: 400;
+            color: #334155;
+            margin: 0;
+        }
+
+        .disposal-table th,
+        .disposal-table td {
+            border: 1px solid #000000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+
+        .disposal-table th {
+            background: #dbeafe;
+            color: #000000;
+            font-weight: 700;
+            text-align: center;
+            font-size: 14pt;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .checkmark-cell {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            color: #000000;
+        }
+
+        .asset-photo-thumb {
+            width: 66px;
+            height: 50px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .asset-photo-empty {
+            width: 66px;
+            height: 50px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .ledger-sign-footer {
+            margin-top: 22px;
+            page-break-inside: avoid;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .paper-wrapper {
+                max-width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- แถบเครื่องมือด้านบน (ซ่อนเวลาสั่งพิมพ์) -->
+    <div class="print-toolbar no-print">
+        <div class="print-toolbar-title">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>รายงานพัสดุชำรุด เสื่อมสภาพ (บันทึกข้อความ A4 แนวตั้ง + ตารางบัญชี A4 แนวนอน)</span>
+        </div>
+        <div class="print-toolbar-actions">
+            <button type="button" id="modeAllBtn" class="btn-toolbar btn-mode active" onclick="setPrintViewMode('all')">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                </svg>
+                <span>พิมพ์ครบชุด (แนวตั้ง + แนวนอน)</span>
+            </button>
+            <button type="button" id="modeMemoBtn" class="btn-toolbar btn-mode" onclick="setPrintViewMode('memo')">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>เฉพาะบันทึกข้อความ (แนวตั้ง)</span>
+            </button>
+            <button type="button" id="modeLedgerBtn" class="btn-toolbar btn-mode" onclick="setPrintViewMode('ledger')">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <line x1="3" y1="9" x2="21" y2="9" />
+                    <line x1="3" y1="15" x2="21" y2="15" />
+                    <line x1="9" y1="3" x2="9" y2="21" />
+                </svg>
+                <span>เฉพาะตารางบัญชีพร้อมรูปภาพ (แนวนอน)</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-print" onclick="window.print()">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span>พิมพ์เอกสาร / บันทึก PDF</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         หน้าที่ 1: บันทึกข้อความ (A4 แนวตั้ง - Portrait)
+         ================================================================= -->
+    <div id="memoPageContainer" class="paper-wrapper memo-page-wrapper">
+        <div class="memo-section">
+            <div class="memo-top-row">
+                <img src="https://prakaspon.com/wp-content/uploads/2025/04/%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%B8%E0%B8%91-PNG0.png"
+                    class="memo-garuda" alt="ตราครุฑ" onerror="this.onerror=null; this.src='../icons/garuda.svg';">
+                <h1 class="memo-heading">บันทึกข้อความ</h1>
+            </div>
+
+            <div class="memo-meta-row">
+                <span class="memo-label-header">ส่วนราชการ</span>
+                <span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span>
+            </div>
+
+            <div class="memo-split-row">
+                <div class="memo-split-left">
+                    <span class="memo-label-header">ที่</span>
+                    <span data-field="docNo">..................................................................</span>
+                </div>
+                <div class="memo-split-right">
+                    <span class="memo-label-header">วันที่</span>
+                    <span data-field="dateText">กันยายน 2569</span>
+                </div>
+            </div>
+
+            <div class="memo-meta-row">
+                <span class="memo-label-header">เรื่อง</span>
+                <span>รายงานพัสดุและครุภัณฑ์ที่ชำรุด เสื่อมสภาพ หรือไม่จำเป็นต้องใช้ในราชการ
+                    เพื่อดำเนินการจำหน่าย</span>
+            </div>
+
+            <hr class="memo-divider">
+
+            <div class="memo-meta-row" style="margin-bottom: 6px;">
+                <span class="memo-label">เรียน</span>
+                <span>ผู้อำนวยการ<span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span></span>
+            </div>
+
+            <div class="memo-attachments">
+                <span class="memo-label">สิ่งที่ส่งมาด้วย</span>
+                <ol class="memo-attachments-list">
+                    <li>บัญชีรายการพัสดุชำรุด เสื่อมสภาพหรือไม่จำเป็นต้องใช้ในราชการ</li>
+                    <li>ภาพประกอบบัญชีรายการพัสดุชำรุด เสื่อมสภาพหรือไม่จำเป็นต้องใช้ในราชการ</li>
+                </ol>
+            </div>
+
+            <p class="memo-paragraph">
+                ด้วย <span data-field="deptName">งานโสตทัศนศึกษา</span>
+                ได้ดำเนินการตรวจสอบพัสดุและครุภัณฑ์ที่อยู่ในความรับผิดชอบ พบว่ามีพัสดุและครุภัณฑ์บางรายการมีสภาพ ชำรุด
+                เสื่อมสภาพ และไม่สามารถใช้งานได้ตามปกติ หรือมีสภาพไม่เหมาะสมต่อการนำมาใช้ประโยชน์ในทางราชการ
+                จึงได้ดำเนินการสำรวจและจัดทำบัญชีรายการพัสดุและครุภัณฑ์ดังกล่าว พร้อมภาพถ่ายประกอบ
+                เพื่อประกอบการพิจารณาดำเนินการตามระเบียบที่เกี่ยวข้อง
+            </p>
+
+            <p class="memo-paragraph">
+                ในการนี้ <span data-field="deptName">งานโสตทัศนศึกษา</span> จึงขอรายงานรายการพัสดุและครุภัณฑ์ที่ชำรุด
+                เสื่อมสภาพ หรือไม่จำเป็นต้องใช้ในราชการ ตามรายละเอียดที่แนบมาพร้อมนี้
+                และขอความอนุเคราะห์พิจารณาดำเนินการ จำหน่ายพัสดุและครุภัณฑ์ดังกล่าว
+                ตามขั้นตอนและระเบียบของทางราชการต่อไป
+            </p>
+
+            <p class="memo-closing">จึงเรียนมาเพื่อโปรดพิจารณาและดำเนินการต่อไป</p>
+
+            <div class="memo-signature">
+                <div style="margin-bottom: 24px;">&nbsp;</div>
+                <div>( <span data-field="reporterName">....................................................</span> )
+                </div>
+                <div>ตำแหน่ง &nbsp;<span data-field="reporterPosition">ครู</span></div>
+                <div data-field="reporterJobTitle">หัวหน้างานโสตทัศนศึกษา</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         หน้าที่ 2 เป็นต้นไป: บัญชีรายการพัสดุชำรุด เสื่อมสภาพ พร้อมรูปภาพ (A4 แนวนอน - Landscape)
+         ================================================================= -->
+    <div id="ledgerPageContainer" class="paper-wrapper ledger-page-wrapper">
+        <table class="disposal-table">
+            <thead>
+                <!-- แถวหัวกระดาษทำซ้ำทุกหน้า -->
+                <tr class="repeat-title-row">
+                    <th colspan="11">
+                        <div class="ledger-main-title">บัญชีรายการพัสดุชำรุด เสื่อมสภาพหรือไม่จำเป็นต้องใช้ในราชการ
+                        </div>
+                        <div class="ledger-sub-title">
+                            <span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span> &nbsp;&bull;&nbsp;
+                            <span data-field="deptName">งานโสตทัศนศึกษา</span> &nbsp;&bull;&nbsp;
+                            วันที่ <span data-field="dateText">-</span>
+                            (จำนวน <strong data-field="totalItemsCount">0</strong> รายการ)
+                        </div>
+                    </th>
+                </tr>
+                <!-- แถวหัวตารางชั้นที่ 1 -->
+                <tr>
+                    <th rowspan="2" style="width: 5%;">ลำดับ<br>ที่</th>
+                    <th rowspan="2" style="width: 18%;">รายการ<br>ครุภัณฑ์</th>
+                    <th rowspan="2" style="width: 13%;">รหัสหมายเลข<br>ครุภัณฑ์</th>
+                    <th rowspan="2" style="width: 11%;">รูปภาพ<br>ครุภัณฑ์</th>
+                    <th colspan="3" style="width: 16%;">สถานภาพ</th>
+                    <th colspan="2" style="width: 13%;">จุดประสงค์ที่</th>
+                    <th rowspan="2" style="width: 12%;">สถานที่<br>โอนย้าย</th>
+                    <th rowspan="2" style="width: 12%;">หมายเหตุ</th>
+                </tr>
+                <!-- แถวหัวตารางชั้นที่ 2 -->
+                <tr>
+                    <th style="width: 5%;">ใช้ได้</th>
+                    <th style="width: 5%;">ชำรุด</th>
+                    <th style="width: 6%;">เสื่อม<br>สภาพ</th>
+                    <th style="width: 6%;">จำหน่าย</th>
+                    <th style="width: 7%;">โอนย้าย<br>ครุภัณฑ์</th>
+                </tr>
+            </thead>
+            <tbody id="disposalTableBody">
+                <tr>
+                    <td colspan="11" class="text-center" style="padding: 18px; color: #64748b;">
+                        กำลังโหลดรายการพัสดุและครุภัณฑ์...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ลงชื่อผู้สำรวจท้ายตาราง -->
+        <div class="ledger-sign-footer">
+            <div class="memo-signature" style="width: 38%;">
+                <div style="margin-bottom: 24px;">
+                    ลงชื่อ........................................................ผู้รายงาน</div>
+                <div>( <span data-field="reporterName">....................................................</span> )
+                </div>
+                <div>ตำแหน่ง &nbsp;<span data-field="reporterPosition">ครู</span></div>
+                <div data-field="reporterJobTitle">หัวหน้างานโสตทัศนศึกษา</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setPrintViewMode(mode) {
+            const memoEl = document.getElementById('memoPageContainer');
+            const ledgerEl = document.getElementById('ledgerPageContainer');
+
+            document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active'));
+            if (mode === 'memo') {
+                memoEl.style.display = '';
+                ledgerEl.style.display = 'none';
+                document.getElementById('modeMemoBtn').classList.add('active');
+            } else if (mode === 'ledger') {
+                memoEl.style.display = 'none';
+                ledgerEl.style.display = '';
+                ledgerEl.classList.add('no-page-break');
+                document.getElementById('modeLedgerBtn').classList.add('active');
+            } else {
+                memoEl.style.display = '';
+                ledgerEl.style.display = '';
+                ledgerEl.classList.remove('no-page-break');
+                document.getElementById('modeAllBtn').classList.add('active');
+            }
+        }
+
+        (function () {
+            try {
+                const raw = localStorage.getItem('SMARTKURU_PRINT_DISPOSAL_REPORT_DATA');
+                if (!raw) return;
+
+                const data = JSON.parse(raw);
+                const items = Array.isArray(data.items) ? data.items : [];
+
+                const fieldValues = {
+                    orgName: data.orgName || 'โรงเรียนบ้านประถมศึกษา',
+                    docNo: data.docNo || '..................................................................',
+                    dateText: data.dateText || '-',
+                    deptName: data.deptName || 'งานโสตทัศนศึกษา',
+                    reporterName: data.reporterName || '....................................................',
+                    reporterPosition: data.reporterPosition || 'ครู',
+                    reporterJobTitle: data.reporterJobTitle || '',
+                    totalItemsCount: String(items.length)
+                };
+
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    if (fieldValues[key] !== undefined) {
+                        el.textContent = fieldValues[key];
+                    }
+                });
+
+                const tbody = document.getElementById('disposalTableBody');
+                if (tbody) {
+                    if (items.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="11" class="text-center" style="padding: 18px; color: #64748b;">ไม่พบรายการที่เลือก</td></tr>';
+                    } else {
+                        tbody.innerHTML = items.map((item, idx) => {
+                            const checkUsable = item.condition === 'ใช้ได้' ? '&#10003;' : '';
+                            const checkDamaged = item.condition === 'ชำรุด' ? '&#10003;' : '';
+                            const checkDeteriorated = item.condition === 'เสื่อมสภาพ' ? '&#10003;' : '';
+
+                            const checkDispose = item.purpose === 'จำหน่าย' ? '&#10003;' : '';
+                            const checkTransfer = item.purpose === 'โอนย้ายครุภัณฑ์' ? '&#10003;' : '';
+
+                            const photoHtml = item.imageUrl
+                                ? `<img src="${item.imageUrl}" referrerpolicy="no-referrer" class="asset-photo-thumb" alt="รูปครุภัณฑ์" onerror="this.onerror=null;this.outerHTML='<div class=\\'asset-photo-empty\\'>ไม่มีรูป</div>'">`
+                                : `<div class="asset-photo-empty">ไม่มีรูป</div>`;
+
+                            const fullName = item.modelBrand
+                                ? `${item.assetName}<div style="font-size: 11px; color: #475569;">${item.modelBrand}</div>`
+                                : item.assetName;
+
+                            return `
+                                <tr>
+                                    <td class="text-center">${idx + 1}</td>
+                                    <td class="text-center">${fullName}</td>
+                                    <td class="text-center">${item.assetCode || 'ไม่มี'}</td>
+                                    <td class="text-center">${photoHtml}</td>
+                                    <td class="checkmark-cell">${checkUsable}</td>
+                                    <td class="checkmark-cell">${checkDamaged}</td>
+                                    <td class="checkmark-cell">${checkDeteriorated}</td>
+                                    <td class="checkmark-cell">${checkDispose}</td>
+                                    <td class="checkmark-cell">${checkTransfer}</td>
+                                    <td class="text-center">${item.transferLocation || ''}</td>
+                                    <td class="text-center">${item.note || ''}</td>
+                                </tr>
+                            `;
+                        }).join('');
+                    }
+                }
+
+                // แปลงตัวเลขไทย / อารบิก ตามการตั้งค่าขององค์กร
+                const numFmt = localStorage.getItem('SMARTKURU_NUMBER_FORMAT') || 'arabic';
+                const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+                const convertDigits = (str) => {
+                    if (numFmt === 'thai') return str.replace(/[0-9]/g, d => thaiDigits[d]);
+                    return str.replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+                };
+                document.querySelectorAll('.paper-wrapper').forEach(wrapper => {
+                    const walker = document.createTreeWalker(wrapper, NodeFilter.SHOW_TEXT, null, false);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        if (node.nodeValue && /[0-9๐-๙]/.test(node.nodeValue)) {
+                            node.nodeValue = convertDigits(node.nodeValue);
+                        }
+                    }
+                });
+
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('autoprint') === '1') {
+                    window.addEventListener('load', function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 600);
+                    });
+                }
+            } catch (err) {
+                console.error('Error populating disposal report:', err);
+            }
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการตั้งค่าการแจ้งเตือนงานซ่อมอัตโนมัติ - SmartKuru</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2897/2897785.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+        .step-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">คู่มือการตั้งค่าการแจ้งเตือนงานซ่อมอัตโนมัติ</h1>
+                    <p class="text-xs text-slate-500">รองรับ 3 ช่องทาง: Email, Telegram Bot และ LINE OA Messaging API (SmartKuru V.5.22)</p>
+                </div>
+            </div>
+            <button type="button" onclick="window.close()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i> ปิดหน้าต่าง
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- Quick Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="#guide-email" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-400 shadow-xs hover:shadow-md transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ตั้งค่าง่ายสุด</span>
+                </div>
+                <h2 class="font-bold text-slate-800 group-hover:text-blue-700">1. แจ้งเตือนทาง Email</h2>
+                <p class="text-xs text-slate-500 mt-1">ฟรี 100% ผ่าน Google Apps Script ไม่ต้องสมัครแอปเพิ่ม แค่ใส่อีเมลผู้รับก็ใช้ได้ทันที</p>
+            </a>
+
+            <a href="#guide-telegram" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-sky-400 shadow-xs hover:shadow-md transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">แนะนำ ฟรีไม่จำกัด</span>
+                </div>
+                <h2 class="font-bold text-slate-800 group-hover:text-sky-700">2. Telegram Bot</h2>
+                <p class="text-xs text-slate-500 mt-1">แจ้งเตือนเด้งเข้ากลุ่มช่างแบบเรียลไทม์ ฟรีตลอดชีพ ไม่จำกัดจำนวนข้อความต่อเดือน</p>
+            </a>
+
+            <a href="#guide-line" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 shadow-xs hover:shadow-md transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">ฟรี 200–300 ข้อความ/เดือน</span>
+                </div>
+                <h2 class="font-bold text-slate-800 group-hover:text-emerald-700">3. LINE OA (Messaging API)</h2>
+                <p class="text-xs text-slate-500 mt-1">แจ้งเตือนเข้ากลุ่ม LINE ของโรงเรียนหรือช่างโดยตรงผ่านบอท LINE Official Account</p>
+            </a>
+        </div>
+
+        <!-- =================================================================
+             ส่วนที่ 1: คู่มือการตั้งค่า Email
+             ================================================================= -->
+        <section id="guide-email" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden scroll-mt-24">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 text-white flex items-center gap-3">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+                <div>
+                    <h2 class="font-extrabold text-base sm:text-lg">วิธีที่ 1: ตั้งค่าการแจ้งเตือนทาง Email (ฟรี 100% ผ่าน Google MailApp)</h2>
+                    <p class="text-xs text-blue-100">เหมาะสำหรับแจ้งเตือนผู้ดูแลระบบ หัวหน้างานพัสดุ และผู้อำนวยการ พร้อมการ์ดสรุปงานซ่อมแบบ HTML</p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-blue-100 text-blue-700">1</span>
+                    <div>
+                        <p class="font-bold text-slate-800">ไปที่เมนู "ตั้งค่าระบบ" ใน SmartKuru (หัวข้อที่ 4: การแจ้งเตือนงานซ่อมอัตโนมัติ)</p>
+                        <p class="text-xs text-slate-500 mt-0.5">ช่อง <strong>อีเมลรับแจ้งเตือนอัตโนมัติ</strong> ให้พิมพ์อีเมลผู้รับ เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700">admin@school.ac.th</code></p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-blue-100 text-blue-700">2</span>
+                    <div>
+                        <p class="font-bold text-slate-800">รองรับผู้รับหลายคนพร้อมกัน</p>
+                        <p class="text-xs text-slate-500 mt-0.5">คั่นแต่ละอีเมลด้วยเครื่องหมายจุลภาค (<code class="bg-slate-100 px-1.5 py-0.5 rounded">,</code>) เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700">supply@school.ac.th, tech@school.ac.th</code></p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-blue-100 text-blue-700">3</span>
+                    <div>
+                        <p class="font-bold text-slate-800">กด "บันทึกการตั้งค่า" แล้วกดปุ่ม "ทดสอบส่งการแจ้งเตือน"</p>
+                        <p class="text-xs text-slate-500 mt-0.5">ระบบจะส่งอีเมลทดสอบไปยังกล่องจดหมายทันที *(ข้อจำกัดของ Gmail ฟรี: ส่งได้สูงสุด 100 ฉบับ/วัน)*</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+                    <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <strong>สำคัญ (สำหรับครั้งแรกที่อัปเดต code.gs):</strong> เมื่อ Deploy เวอร์ชันใหม่บน Google Apps Script ระบบ Google จะเด้งหน้าต่างขออนุญาตสิทธิ์ <strong>Send email as you (MailApp)</strong> 1 ครั้ง ให้กด <strong>Allow (อนุญาต)</strong> เพื่อเปิดใช้งานการส่งอีเมลครับ
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ส่วนที่ 2: คู่มือการตั้งค่า Telegram Bot
+             ================================================================= -->
+        <section id="guide-telegram" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden scroll-mt-24">
+            <div class="bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-4 text-white flex items-center gap-3">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                <div>
+                    <h2 class="font-extrabold text-base sm:text-lg">วิธีที่ 2: ตั้งค่า Telegram Bot (แนะนำ — ฟรีไม่จำกัดข้อความ)</h2>
+                    <p class="text-xs text-sky-100">ใช้เวลาตั้งค่าเพียง 3 นาที เด้งแจ้งเตือนเข้ากลุ่มช่างบนมือถือทันทีที่มีคนแจ้งซ่อม</p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-sky-100 text-sky-700">1</span>
+                    <div>
+                        <p class="font-bold text-slate-800">สร้างบอทใหม่ด้วย @BotFather เพื่อรับ HTTP API Token</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 mb-2">
+                            <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-xs transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิด @BotFather (สร้าง HTTP API Token)
+                            </a>
+                            <a href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold transition-colors">
+                                <i data-lucide="globe" class="w-3.5 h-3.5"></i> เปิด Telegram Web
+                            </a>
+                        </div>
+                        <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-1">
+                            <li>คลิกปุ่มด้านบนหรือค้นหาบัญชีทางการชื่อ <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-sky-700">@BotFather</code> (มีเครื่องหมายถูกสีฟ้า)</li>
+                            <li>กด <strong>Start</strong> แล้วพิมพ์คำสั่ง <code class="bg-slate-100 px-1.5 py-0.5 rounded">/newbot</code></li>
+                            <li>ตั้งชื่อบอท เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded">SmartKuru แจ้งซ่อมโรงเรียน</code></li>
+                            <li>ตั้ง Username บอท (ต้องลงท้ายด้วย <code>bot</code>) เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded">smartkuru_repair_bot</code></li>
+                            <li>คัดลอกรหัส <strong>HTTP API Token</strong> ที่ได้ เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sky-800">123456789:ABCdefGhIjKlMnOpQrStUvWxYz</code></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-sky-100 text-sky-700">2</span>
+                    <div>
+                        <p class="font-bold text-slate-800">สร้างกลุ่มแจ้งซ่อมและเชิญบอทเข้ากลุ่มเพื่อหา Chat ID</p>
+                        <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-1">
+                            <li>สร้างกลุ่มใน Telegram เช่น <strong>"กลุ่มแจ้งซ่อมครุภัณฑ์โรงเรียน"</strong> แล้วเชิญบอทที่คุณเพิ่งสร้างเข้ากลุ่ม</li>
+                            <li>พิมพ์ข้อความทักทายอะไรก็ได้ลงในกลุ่ม 1 ครั้ง (เช่น <code>test</code>)</li>
+                            <li>เปิดเบราว์เซอร์แล้วเข้าลิงก์นี้ (เปลี่ยน <code>&lt;TOKEN&gt;</code> เป็น Token ของคุณ):
+                                <div class="mt-1 p-2 bg-slate-900 text-sky-300 rounded-lg font-mono text-[11px] overflow-x-auto">
+                                    https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates
+                                </div>
+                            </li>
+                            <li>มองหาค่า <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">"chat":{"id": -1001234567890}</code> → ตัวเลขที่ขึ้นต้นด้วยเครื่องหมายลบ (เช่น <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sky-800">-1001234567890</code>) คือ <strong>Telegram Chat ID</strong> ของกลุ่มครับ</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-sky-100 text-sky-700">3</span>
+                    <div>
+                        <p class="font-bold text-slate-800">นำค่ามาวางในหน้า "ตั้งค่าระบบ" ของ SmartKuru</p>
+                        <p class="text-xs text-slate-500 mt-0.5">วาง <strong>Telegram Bot Token</strong> และ <strong>Telegram Chat ID</strong> → กด <strong>บันทึกการตั้งค่า</strong> → กด <strong>ทดสอบส่งการแจ้งเตือน</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ส่วนที่ 3: คู่มือการตั้งค่า LINE OA (Messaging API)
+             ================================================================= -->
+        <section id="guide-line" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden scroll-mt-24">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 text-white flex items-center gap-3">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <div>
+                    <h2 class="font-extrabold text-base sm:text-lg">วิธีที่ 3: ตั้งค่า LINE OA (Messaging API)</h2>
+                    <p class="text-xs text-emerald-100">ใช้ทดแทน LINE Notify ที่ปิดตัวไปแล้ว โดยส่งข้อความแจ้งเตือนเข้าแชทส่วนตัวหรือกลุ่ม LINE ของโรงเรียน</p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-emerald-100 text-emerald-700">1</span>
+                    <div>
+                        <p class="font-bold text-slate-800">สร้าง LINE Official Account และเปิดใช้งาน Messaging API</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 mb-2">
+                            <a href="https://manager.line.biz/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิด LINE OA Manager (สร้างบัญชี &amp; เปิด Messaging API)
+                            </a>
+                            <a href="https://developers.line.biz/console/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-colors">
+                                <i data-lucide="key-round" class="w-3.5 h-3.5"></i> เปิด LINE Developers Console (ออก Channel Access Token)
+                            </a>
+                        </div>
+                        <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-1">
+                            <li>เข้าเว็บ <a href="https://manager.line.biz/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">manager.line.biz</a> ล็อกอินด้วยบัญชี LINE แล้วกดสร้างบัญชี LINE OA ใหม่ (เช่น <em>SmartKuru โรงเรียน...</em>)</li>
+                            <li>ไปที่เมนู <strong>ตั้งค่า (Settings) → Messaging API → เปิดใช้งาน Messaging API</strong></li>
+                            <li>เปิดอนุญาตให้บอทเข้าร่วมกลุ่มได้: ไปที่ <strong>ตั้งค่าการตอบกลับ → อนุญาตให้บัญชีเข้าร่วมแชทกลุ่ม (Allow account to join group chats) = เปิด</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-emerald-100 text-emerald-700">2</span>
+                    <div>
+                        <p class="font-bold text-slate-800">คัดลอก Channel Access Token จาก LINE Developers</p>
+                        <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-1">
+                            <li>เข้าเว็บ <a href="https://developers.line.biz/console/" target="_blank" class="text-emerald-700 underline font-semibold">developers.line.biz/console</a> เลือก Provider และ Channel ของคุณ</li>
+                            <li>ไปที่แท็บ <strong>Messaging API</strong> เลื่อนลงล่างสุดที่หัวข้อ <strong>Channel access token (long-lived)</strong> แล้วกดปุ่ม <strong>Issue</strong></li>
+                            <li>คัดลอก Token ยาวๆ ที่ได้ ไปวางในช่อง <strong>LINE OA Channel Access Token</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-emerald-100 text-emerald-700">3</span>
+                    <div>
+                        <p class="font-bold text-slate-800">หา User ID หรือ Group ID ปลายทาง</p>
+                        <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-1">
+                            <li><strong>กรณีส่งเข้าแชทส่วนตัว (User ID):</strong> ในหน้า LINE Developers แท็บ <strong>Basic settings</strong> เลื่อนลงล่างสุดจะเห็น <strong>Your user ID</strong> (ขึ้นต้นด้วยตัว <code class="bg-slate-100 px-1 rounded">U...</code>) คัดลอกมาใช้ได้เลยทันที!</li>
+                            <li><strong>กรณีส่งเข้ากลุ่ม LINE (Group ID):</strong> เชิญบอทเข้ากลุ่ม LINE แล้วดูค่า <code>source.groupId</code> (ขึ้นต้นด้วยตัว <code class="bg-slate-100 px-1 rounded">C...</code>) จาก Webhook</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="step-badge bg-emerald-100 text-emerald-700">4</span>
+                    <div>
+                        <p class="font-bold text-slate-800">บันทึกและทดสอบการแจ้งเตือน</p>
+                        <p class="text-xs text-slate-500 mt-0.5">วาง <strong>Channel Access Token</strong> และ <strong>LINE Group/User ID</strong> ในหน้าตั้งค่าระบบ → กด <strong>บันทึกการตั้งค่า</strong> → กด <strong>ทดสอบส่งการแจ้งเตือน</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ / Checklist -->
+        <section class="bg-slate-900 text-slate-100 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center gap-2 text-amber-300 font-bold text-sm">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>เช็กลิสต์ก่อนทดสอบส่งการแจ้งเตือน</span>
+            </div>
+            <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5">
+                <li>สามารถเปิดใช้งาน <strong>พร้อมกันทั้ง 3 ช่องทาง</strong> (Email + Telegram + LINE OA) หรือเลือกเปิดเฉพาะช่องทางที่สะดวกได้</li>
+                <li>ต้องกดปุ่ม <strong>"บันทึกการตั้งค่า"</strong> ที่ด้านล่างของหน้าตั้งค่าก่อนทุกครั้ง แล้วจึงค่อยกดปุ่ม <strong>"ทดสอบส่งการแจ้งเตือน"</strong></li>
+                <li>หากต้องการหยุดการแจ้งเตือนชั่วคราว ให้เอาเครื่องหมายถูกออกจากช่อง <em>"ส่งข้อความแจ้งเตือนอัตโนมัติเมื่อมีการแจ้งซ่อมใหม่ หรือเมื่อซ่อมเสร็จสิ้น"</em> แล้วกดบันทึก</li>
+            </ul>
+        </section>
+
+        <footer id="notifGuideSchoolFooter" class="text-center text-xs text-slate-400 pt-4 border-t border-slate-200 space-y-1">
+            <div class="font-semibold text-slate-600">คู่มือการตั้งค่าแจ้งเตือน SmartKuru</div>
+            <div>ระบบทะเบียนและบริหารจัดการครุภัณฑ์ดิจิทัล SmartKuru By <a href="https://www.facebook.com/Krunoiedu" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">ครูน้อยสร้างสื่อ</a></div>
+        </footer>
+    </main>
+
+    <script>
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        try {
+            const fData = JSON.parse(localStorage.getItem('SMARTKURU_SCHOOL_FOOTER_DATA') || 'null');
+            const fEl = document.getElementById('notifGuideSchoolFooter');
+            if (fData && fData.line1 && fEl) {
+                fEl.innerHTML = `<div class="font-semibold text-slate-600">${fData.line1}</div>${fData.line2 ? `<div class="text-[11px] text-slate-500">${fData.line2}</div>` : ''}<div class="text-[10.5px] text-slate-400">ระบบทะเบียนและบริหารจัดการครุภัณฑ์ดิจิทัล SmartKuru By <a href="https://www.facebook.com/Krunoiedu" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">ครูน้อยสร้างสื่อ</a></div>`;
+            }
+        } catch (e) {}
+    </script>
+</body>
+</html>

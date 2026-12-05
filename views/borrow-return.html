@@ -1,0 +1,112 @@
+<!-- ==========================================================================
+     SmartKuru V.5.0.0 - ระบบยืม-คืนครุภัณฑ์ส่วนกลาง (Asset Borrow & Return)
+     ========================================================================== -->
+<div id="borrow-return-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span>บริการและตรวจสอบ</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-indigo-600 font-medium">ยืม-คืนครุภัณฑ์</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/20">
+                    <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                </span>
+                ระบบยืม-คืนครุภัณฑ์ส่วนกลาง
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">บันทึกการยืม-คืนอุปกรณ์ส่วนกลางด้วย QR Code ติดตามกำหนดคืน และแจ้งเตือนรายการเกินกำหนด</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="checkOverdueAlertBtn" type="button"
+                class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-colors"
+                title="ตรวจสอบรายการเกินกำหนดคืนและส่งแจ้งเตือนเข้า Email / Telegram / LINE OA ทันที">
+                <i data-lucide="bell-ring" class="w-4 h-4"></i> แจ้งเตือนเกินกำหนดคืน
+            </button>
+            <button id="addBorrowRecordBtn" type="button"
+                class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs sm:text-sm font-bold py-2.5 px-5 rounded-xl shadow-sm shadow-indigo-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> บันทึกการยืมครุภัณฑ์
+            </button>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-slate-500 font-medium">กำลังถูกยืม</p>
+                <p id="borrowKpiActive" class="text-2xl font-extrabold text-slate-800">0</p>
+            </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-rose-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-rose-600 font-semibold">เกินกำหนดคืน</p>
+                <p id="borrowKpiOverdue" class="text-2xl font-extrabold text-rose-600">0</p>
+            </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-slate-500 font-medium">คืนแล้วทั้งหมด</p>
+                <p id="borrowKpiReturned" class="text-2xl font-extrabold text-emerald-700">0</p>
+            </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-slate-500 font-medium">ประวัติยืมทั้งหมด</p>
+                <p id="borrowKpiTotal" class="text-2xl font-extrabold text-slate-800">0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter & Table Card -->
+    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2 relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="borrowSearchInput" class="form-input pl-9 text-sm" placeholder="ค้นหาจากรหัสครุภัณฑ์, ชื่ออุปกรณ์, ชื่อผู้ยืม หรือหน่วยงาน...">
+            </div>
+            <select id="borrowStatusFilter" class="form-input text-sm">
+                <option value="">-- สถานะการยืมทั้งหมด --</option>
+                <option value="กำลังยืม">กำลังถูกยืม</option>
+                <option value="เกินกำหนด">เกินกำหนดคืน</option>
+                <option value="คืนแล้ว">คืนแล้ว</option>
+            </select>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600">
+                    <tr>
+                        <th class="p-3 text-left text-xs font-semibold uppercase">ครุภัณฑ์</th>
+                        <th class="p-3 text-left text-xs font-semibold uppercase">ผู้ยืม / หน่วยงาน</th>
+                        <th class="p-3 text-left text-xs font-semibold uppercase">วันที่ยืม - กำหนดคืน</th>
+                        <th class="p-3 text-left text-xs font-semibold uppercase">วัตถุประสงค์</th>
+                        <th class="p-3 text-center text-xs font-semibold uppercase">สถานะ</th>
+                        <th class="p-3 text-center text-xs font-semibold uppercase">ดำเนินการ</th>
+                    </tr>
+                </thead>
+                <tbody id="borrowTableBody" class="divide-y divide-slate-100 bg-white">
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-slate-400">ยังไม่มีรายการยืม-คืนครุภัณฑ์</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

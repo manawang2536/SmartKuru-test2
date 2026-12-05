@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บัญชีครุภัณฑ์ประจำห้อง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @page { size: A4 portrait; margin: 12mm 14mm; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            color: #0f172a;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            font-size: 14pt;
+            line-height: 1.35;
+        }
+        .print-toolbar {
+            max-width: 210mm;
+            margin: 0 auto 14px auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+        .print-toolbar-title { font-weight: 700; font-size: 14px; font-family: 'Sarabun', sans-serif; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-toolbar { font-family: 'Sarabun', sans-serif; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-print { background: #7c3aed; color: #ffffff; }
+        .btn-close { background: #e2e8f0; color: #334155; }
+        .icon-svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .page-sheet {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 12mm 14mm;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+        }
+        .room-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .room-header-left { display: flex; align-items: center; gap: 12px; }
+        .school-logo { width: 58px; height: 58px; object-fit: contain; }
+        .doc-title { font-size: 20pt; font-weight: 800; margin: 0; line-height: 1.15; }
+        .doc-sub { font-size: 14pt; color: #334155; margin: 0; }
+        .qr-box { text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 6px; background: #f8fafc; }
+        .qr-box img { width: 64px; height: 64px; display: block; margin: 0 auto; }
+        .qr-caption { font-size: 9.5pt; color: #475569; margin-top: 2px; line-height: 1.1; }
+        .room-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            font-size: 14pt;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5pt; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; }
+        th, td { border: 1px solid #334155; padding: 4px 6px; vertical-align: middle; }
+        th { background: #ede9fe; color: #1e1b4b; font-weight: 700; text-align: center; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .sign-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13.5pt;
+            page-break-inside: avoid;
+        }
+        .sign-line { margin-top: 28px; }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .no-print { display: none !important; }
+            .page-sheet { max-width: 100% !important; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-toolbar no-print">
+        <div class="print-toolbar-title">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>บัญชีครุภัณฑ์ประจำห้อง: <span data-field="roomName">-</span></span>
+        </div>
+        <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-toolbar btn-print" onclick="window.print()">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>พิมพ์ป้ายติดหน้าห้อง / บันทึก PDF</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <div class="page-sheet">
+        <div class="room-header">
+            <div class="room-header-left">
+                <img id="schoolLogoImg" src="https://cdn-icons-png.flaticon.com/512/2897/2897785.png" class="school-logo" alt="Logo" onerror="this.style.display='none';">
+                <div>
+                    <h1 class="doc-title">บัญชีครุภัณฑ์ประจำห้อง</h1>
+                    <p class="doc-sub"><strong data-field="orgName">โรงเรียนบ้านประถมศึกษา</strong> &bull; <span data-field="orgSubtitle">สำนักงานเขตพื้นที่การศึกษาประถมศึกษา</span></p>
+                </div>
+            </div>
+            <div id="roomQrBox" class="qr-box">
+                <img id="roomQrImg" src="" alt="QR">
+                <div class="qr-caption">สแกนแจ้งซ่อม / เช็คครุภัณฑ์</div>
+            </div>
+        </div>
+
+        <div class="room-meta-grid">
+            <div><strong>ชื่อห้อง / สถานที่ตั้ง:</strong> <span data-field="roomName">-</span></div>
+            <div><strong>ปีงบประมาณ พ.ศ.:</strong> <span data-field="budgetYear">-</span></div>
+            <div><strong>ครูประจำห้อง / ผู้ดูแล:</strong> <span data-field="caretaker">-</span></div>
+            <div><strong>จำนวนครุภัณฑ์ทั้งหมด:</strong> <strong data-field="totalCount">0</strong> รายการ (ณ วันที่ <span data-field="printedDate">-</span>)</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 6%;">ที่</th>
+                    <th style="width: 18%;">รหัสครุภัณฑ์</th>
+                    <th style="width: 28%;">ชื่อรายการครุภัณฑ์</th>
+                    <th style="width: 16%;">ยี่ห้อ / รุ่น</th>
+                    <th style="width: 8%;">จำนวน</th>
+                    <th style="width: 12%;">สภาพ</th>
+                    <th style="width: 12%;">หมายเหตุ</th>
+                </tr>
+            </thead>
+            <tbody id="roomTableBody"></tbody>
+        </table>
+
+        <div class="sign-grid">
+            <div>
+                <div class="sign-line">ลงชื่อ............................................</div>
+                <div>( <span data-field="caretaker">........................................</span> )</div>
+                <div><strong>ผู้ดูแลห้อง / ผู้รับผิดชอบ</strong></div>
+            </div>
+            <div>
+                <div class="sign-line">ลงชื่อ............................................</div>
+                <div>( <span data-field="supplyOfficer">........................................</span> )</div>
+                <div><strong>เจ้าหน้าที่พัสดุ</strong></div>
+            </div>
+            <div>
+                <div class="sign-line">ลงชื่อ............................................</div>
+                <div>( <span data-field="directorName">........................................</span> )</div>
+                <div><strong>ผู้อำนวยการสถานศึกษา</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            try {
+                const raw = localStorage.getItem('SMARTKURU_PRINT_ROOM_INVENTORY_DATA');
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                const items = Array.isArray(data.items) ? data.items : [];
+
+                if (data.orgLogo) document.getElementById('schoolLogoImg').src = data.orgLogo;
+                if (data.qrDataUrl) document.getElementById('roomQrImg').src = data.qrDataUrl;
+                else document.getElementById('roomQrBox').style.display = 'none';
+
+                const map = {
+                    orgName: data.orgName || '-',
+                    orgSubtitle: data.orgSubtitle || '',
+                    roomName: data.roomName || '-',
+                    budgetYear: data.budgetYear || '-',
+                    caretaker: data.caretaker || '-',
+                    supplyOfficer: data.supplyOfficer || '........................................',
+                    directorName: data.directorName || '........................................',
+                    printedDate: data.printedDate || '-',
+                    totalCount: String(items.length)
+                };
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const k = el.getAttribute('data-field');
+                    if (map[k] !== undefined) el.textContent = map[k];
+                });
+
+                const tbody = document.getElementById('roomTableBody');
+                tbody.innerHTML = items.length === 0
+                    ? '<tr><td colspan="7" class="text-center" style="padding:14px;">ไม่มีครุภัณฑ์ในห้องนี้</td></tr>'
+                    : items.map((item, i) => `
+                        <tr>
+                            <td class="text-center">${i + 1}</td>
+                            <td class="text-center" style="font-weight:600;">${item.assetCode}</td>
+                            <td>${item.assetName}</td>
+                            <td class="text-center">${item.modelBrand || '-'}</td>
+                            <td class="text-center">${item.amount || 1}</td>
+                            <td class="text-center">${item.assetStatus || 'ใช้งานปกติ'}</td>
+                            <td class="text-center"></td>
+                        </tr>
+                    `).join('');
+
+                // แปลงตัวเลขไทย / อารบิก ตามการตั้งค่าขององค์กร
+                const numFmt = localStorage.getItem('SMARTKURU_NUMBER_FORMAT') || 'arabic';
+                const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+                const convertDigits = (str) => {
+                    if (numFmt === 'thai') return str.replace(/[0-9]/g, d => thaiDigits[d]);
+                    return str.replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+                };
+                const sheetEl = document.querySelector('.page-sheet');
+                if (sheetEl) {
+                    const walker = document.createTreeWalker(sheetEl, NodeFilter.SHOW_TEXT, null, false);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        if (node.nodeValue && /[0-9๐-๙]/.test(node.nodeValue)) {
+                            node.nodeValue = convertDigits(node.nodeValue);
+                        }
+                    }
+                }
+
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('autoprint') === '1') {
+                    window.addEventListener('load', () => setTimeout(() => { window.focus(); window.print(); }, 500));
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!-- ==========================================================================
+     SmartKuru V.2.0.0 - Executive Settings View
+     ========================================================================== -->
+<div id="settings-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span>รายงานและการจัดการ</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-blue-600 font-medium">ตั้งค่าระบบ</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/20">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                </span>
+                ตั้งค่าระบบและข้อมูลโรงเรียน
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">อัปโหลดโลโก้ ปรับปรุงข้อมูลสถานศึกษา ผู้บริหาร และตั้งค่าเทมเพลตทะเบียนครุภัณฑ์</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 font-medium">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>เฉพาะผู้ดูแลระบบ (Admin Only)</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Settings Form Container Card -->
+    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm max-w-4xl mx-auto">
+        <form id="settings-form" class="space-y-8" method="POST" onsubmit="return false;">
+
+            <!-- ส่วนที่ 1: โลโก้โรงเรียน -->
+            <div class="p-6 bg-slate-50/80 rounded-2xl border border-slate-200/80 space-y-4">
+                <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70">
+                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs">
+                        <i data-lucide="image" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-sm font-bold text-slate-800">โลโก้สถานศึกษา / หน่วยงาน</h3>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <div class="w-28 h-28 rounded-2xl bg-white border border-slate-200 shadow-sm p-3 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                        <img id="settingsLogoPreview" src="https://cdn-icons-png.flaticon.com/512/2897/2897785.png"
+                            alt="Logo Preview" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex-1 w-full space-y-3.5">
+                        <div>
+                            <label for="logoFileInput" class="block text-xs font-semibold text-slate-700 mb-1.5">อัปโหลดไฟล์รูปภาพโลโก้ (รองรับ PNG โปร่งใส, JPG)</label>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <label for="logoFileInput"
+                                    class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-all hover:scale-[1.02]">
+                                    <i data-lucide="upload" class="w-4 h-4"></i> เลือกไฟล์โลโก้จากเครื่อง
+                                </label>
+                                <input type="file" id="logoFileInput" accept="image/*" class="hidden">
+                                <span id="logoFileName" class="text-xs text-slate-400">ยังไม่ได้เลือกไฟล์ใหม่</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="logoUrl" class="block text-xs font-semibold text-slate-700 mb-1.5">หรือระบุ URL รูปภาพโดยตรง</label>
+                            <input type="text" id="logoUrl" name="logoUrl" class="form-input text-sm"
+                                placeholder="https://example.com/logo.png">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 2: ข้อมูลทั่วไปของโรงเรียน -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="school" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-base font-bold text-slate-800">ข้อมูลสถานศึกษา / หน่วยงาน</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="organizationName" class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อโรงเรียน / องค์กร <span class="text-red-500">*</span></label>
+                        <input type="text" id="organizationName" name="organizationName" class="form-input text-sm"
+                            placeholder="เช่น โรงเรียนบ้านประถมศึกษา" required>
+                    </div>
+                    <div>
+                        <label for="agencyName" class="block text-xs font-semibold text-slate-700 mb-1.5">สังกัด / สำนักงานเขตพื้นที่การศึกษา</label>
+                        <input type="text" id="agencyName" name="agencyName" class="form-input text-sm"
+                            placeholder="เช่น สพป. เพชรบูรณ์ เขต 2">
+                    </div>
+                    <div>
+                        <label for="schoolCode" class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสสถานศึกษา</label>
+                        <input type="text" id="schoolCode" name="schoolCode" class="form-input text-sm"
+                            placeholder="เช่น 1067xxxxxx">
+                    </div>
+                    <div>
+                        <label for="schoolPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">เบอร์โทรศัพท์โรงเรียน</label>
+                        <input type="tel" id="schoolPhone" name="schoolPhone" class="form-input text-sm"
+                            placeholder="เช่น 056-xxx-xxx">
+                    </div>
+                    <div>
+                        <label for="schoolEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">อีเมล / เว็บไซต์โรงเรียน</label>
+                        <input type="text" id="schoolEmail" name="schoolEmail" class="form-input text-sm"
+                            placeholder="เช่น contact@school.ac.th">
+                    </div>
+                    <div>
+                        <label for="directorName" class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อผู้อำนวยการโรงเรียน</label>
+                        <input type="text" id="directorName" name="directorName" class="form-input text-sm"
+                            placeholder="เช่น นายสมชาย ใจดี">
+                    </div>
+                    <div>
+                        <label for="supplyOfficerName" class="block text-xs font-semibold text-slate-700 mb-1.5">หัวหน้างานพัสดุ / เจ้าหน้าที่พัสดุ</label>
+                        <input type="text" id="supplyOfficerName" name="supplyOfficerName" class="form-input text-sm"
+                            placeholder="เช่น นางสาวสมหญิง รักงาน">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="schoolAddress" class="block text-xs font-semibold text-slate-700 mb-1.5">ที่อยู่โรงเรียน</label>
+                        <textarea id="schoolAddress" name="schoolAddress" rows="2" class="form-input text-sm"
+                            placeholder="บ้านเลขที่ หมู่ ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 3: ตั้งค่าระบบครุภัณฑ์และเทมเพลต PDF -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="sliders" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-base font-bold text-slate-800">ตั้งค่าระบบทะเบียนครุภัณฑ์ & เอกสาร PDF</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="assetCodePrefix" class="block text-xs font-semibold text-slate-700 mb-1.5">Prefix รหัสครุภัณฑ์อัตโนมัติ</label>
+                        <input type="text" id="assetCodePrefix" name="assetCodePrefix" class="form-input text-sm"
+                            placeholder="เช่น ASSET-">
+                    </div>
+                    <div>
+                        <label for="slideTemplateId" class="block text-xs font-semibold text-slate-700 mb-1.5">Google Slide Template ID <span class="text-slate-400 font-normal">(ตัวเลือกเสริม - เว้นว่างได้)</span></label>
+                        <input type="text" id="slideTemplateId" name="slideTemplateId" class="form-input text-sm"
+                            placeholder="ไม่จำเป็นต้องกรอก ระบบใช้แบบฟอร์มทะเบียนคุมในตัวอัตโนมัติ">
+                    </div>
+                    <div>
+                        <label for="numberFormat" class="block text-xs font-semibold text-slate-700 mb-1.5">รูปแบบตัวเลขในเอกสารพิมพ์ (รายงาน / บันทึกข้อความ / ใบงาน)</label>
+                        <select id="numberFormat" name="numberFormat" class="form-input text-sm">
+                            <option value="arabic">ตัวเลขอารบิก (0 1 2 3 4 5 6 7 8 9)</option>
+                            <option value="thai">ตัวเลขไทย (๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <label for="publicBaseUrl" class="block text-xs font-semibold text-slate-700">URL เว็บไซต์หลักสำหรับสแกน QR Code (Public Web URL)</label>
+                            <button type="button" onclick="$('#githubUrlGuideBox').toggleClass('hidden')"
+                                class="text-[11px] font-semibold text-blue-600 hover:underline inline-flex items-center gap-1">
+                                <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> วิธีคัดลอกลิงก์จาก GitHub Pages มาใส่
+                            </button>
+                        </div>
+                        <input type="text" id="publicBaseUrl" name="publicBaseUrl" class="form-input text-sm font-mono"
+                            placeholder="เช่น https://username.github.io/SmartKuru/ (เว้นว่างไว้เพื่อใช้ลิงก์ปัจจุบันอัตโนมัติ)">
+                        <p class="text-[11px] text-slate-400 mt-1">เว้นว่างไว้หรือใช้ลิงก์เดิมได้ — ใช้สำหรับสร้างลิงก์ในสติกเกอร์ QR Code เพื่อให้สแกนผ่านแอป LINE หรือกล้องมือถือแล้วเปิดดูข้อมูลครุภัณฑ์และแจ้งซ่อมได้ทันทีโดยไม่ต้อง Login</p>
+
+                        <!-- กล่องคำแนะนำวิธีคัดลอกลิงก์จาก GitHub Pages -->
+                        <div id="githubUrlGuideBox" class="hidden mt-2.5 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-1.5">
+                            <div class="font-bold text-blue-900 flex items-center gap-1.5">
+                                <i data-lucide="globe" class="w-4 h-4 text-blue-700"></i>
+                                <span>วิธีคัดลอกลิงก์เว็บไซต์จาก GitHub Pages มาใส่ในช่องนี้:</span>
+                            </div>
+                            <ol class="list-decimal list-inside space-y-1 text-[11.5px] text-slate-600">
+                                <li>เข้าไปที่ Repository โปรเจกต์ SmartKuru ของคุณบน <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">github.com</a></li>
+                                <li>คลิกที่แท็บ <strong>Settings</strong> (ด้านบนขวาของ Repo) → เลือกเมนู <strong>Pages</strong> (ด้านซ้ายมือ)</li>
+                                <li>ตรงหัวข้อ <strong>Build and deployment</strong> เลือก Branch เป็น <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200">main</code> โฟลเดอร์ <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200">/ (root)</code> แล้วกด <strong>Save</strong></li>
+                                <li>รอประมาณ 1–2 นาทีแล้วรีเฟรชหน้า จะเห็นกล่องข้อความ <em>"Your site is live at ..."</em> เช่น <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 text-blue-700">https://ชื่อผู้ใช้.github.io/SmartKuru/</code></li>
+                                <li>คัดลอกลิงก์นั้นมาวางในช่องด้านบน แล้วกด <strong>บันทึกการตั้งค่า</strong> ได้เลยครับ</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="https://docs.google.com/presentation/d/1azxvGKDZdZLnp1C7aQ4KFYuvtafoilwIzZEWRXNdzaw/copy"
+                        target="_blank"
+                        class="w-full sm:w-auto inline-flex bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold py-2.5 px-4 rounded-xl items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลดเทมเพลตทะเบียนทรัพย์สิน (ตัวอย่าง)
+                    </a>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 3.5: ตั้งค่าเลขที่เอกสารอัตโนมัติ (ใบแจ้งซ่อม / ยืม-คืน / โอนย้าย) -->
+            <div class="pt-4 border-t border-slate-100 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i data-lucide="hash" class="w-4 h-4"></i>
+                        </span>
+                        <h3 class="text-sm font-bold text-slate-800">เลขที่เอกสารอัตโนมัติ (เรียงลำดับตามปี พ.ศ. และแยกประเภทเอกสาร)</h3>
+                    </div>
+                    <button type="button" class="reset-doc-seq-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors" data-target="all">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> รีเซ็ตเลขรันทั้งหมดเป็น 001
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label for="docOrgPrefix" class="block text-xs font-semibold text-slate-700 mb-1.5">อักษรย่อโรงเรียน/หน่วยงาน</label>
+                        <input type="text" id="docOrgPrefix" name="docOrgPrefix" class="form-input text-sm" placeholder="เช่น อวน. (เว้นว่างได้)">
+                    </div>
+                    <div>
+                        <label for="docRepairPrefix" class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสประเภท: ใบแจ้งซ่อม</label>
+                        <input type="text" id="docRepairPrefix" name="docRepairPrefix" class="form-input text-sm" placeholder="เช่น ซ หรือ RP">
+                    </div>
+                    <div>
+                        <label for="docBorrowPrefix" class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสประเภท: ใบยืม-คืน</label>
+                        <input type="text" id="docBorrowPrefix" name="docBorrowPrefix" class="form-input text-sm" placeholder="เช่น ย หรือ BR">
+                    </div>
+                    <div>
+                        <label for="docTransferPrefix" class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสประเภท: ใบโอนย้าย</label>
+                        <input type="text" id="docTransferPrefix" name="docTransferPrefix" class="form-input text-sm" placeholder="เช่น อ หรือ TR">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label for="docNumberPatternSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">รูปแบบเลขที่เอกสาร (Template)</label>
+                        <select id="docNumberPatternSelect" class="form-input text-sm">
+                            <option value="{ORG} {TYPE}-{SEQ}/{YEAR}">มาตรฐานราชการไทย: {ORG} {TYPE}-{SEQ}/{YEAR} (เช่น อวน. ซ-001/2569)</option>
+                            <option value="{ORG} {TYPE}{SEQ}/{YEAR}">แบบกระชับไม่มีขีด: {ORG} {TYPE}{SEQ}/{YEAR} (เช่น อวน. ซ001/2569)</option>
+                            <option value="{ORG}/{TYPE}/{SEQ}/{YEAR}">แบบคั่นด้วยทับ (/): {ORG}/{TYPE}/{SEQ}/{YEAR} (เช่น อวน./ซ/001/2569)</option>
+                            <option value="{ORG} {TYPE}-{YEAR}-{SEQ}">แบบปีขึ้นก่อนเลขรัน: {ORG} {TYPE}-{YEAR}-{SEQ} (เช่น อวน. ซ-2569-001)</option>
+                            <option value="{TYPE}{YEAR2}-{SEQ}">แบบย่อ 2 หลัก: {TYPE}{YEAR2}-{SEQ} (เช่น ซ69-001)</option>
+                            <option value="custom">กำหนดรูปแบบเอง (Custom Pattern)...</option>
+                        </select>
+                        <input type="text" id="docNumberPatternCustom" class="form-input text-sm font-mono mt-2 hidden"
+                            placeholder="ใช้ตัวแปร {ORG}, {TYPE}, {SEQ}, {YEAR}, {YEAR2} เช่น ศธ {TYPE}.{SEQ}/{YEAR}">
+                    </div>
+                    <div>
+                        <label for="docSeqDigits" class="block text-xs font-semibold text-slate-700 mb-1.5">จำนวนหลักของเลขรัน</label>
+                        <select id="docSeqDigits" name="docSeqDigits" class="form-input text-sm">
+                            <option value="3">3 หลัก (001, 002, ...)</option>
+                            <option value="4">4 หลัก (0001, 0002, ...)</option>
+                            <option value="5">5 หลัก (00001, 00002, ...)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- แสดงตัวอย่างเลขที่เอกสารถัดไป + ปุ่มรีเซ็ตแยกแต่ละประเภท -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-slate-500 font-medium">ใบแจ้งซ่อมถัดไป</div>
+                            <div id="previewNextRepairNo" class="text-sm font-extrabold text-amber-700 mt-0.5">ซ-001/2569</div>
+                        </div>
+                        <button type="button" class="reset-doc-seq-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 font-semibold transition-colors" data-target="repair" title="รีเซ็ตเลขรันใบแจ้งซ่อม">
+                            รีเซ็ต
+                        </button>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-slate-500 font-medium">ใบยืม-คืนถัดไป</div>
+                            <div id="previewNextBorrowNo" class="text-sm font-extrabold text-indigo-700 mt-0.5">ย-001/2569</div>
+                        </div>
+                        <button type="button" class="reset-doc-seq-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 font-semibold transition-colors" data-target="borrow" title="รีเซ็ตเลขรันใบยืม-คืน">
+                            รีเซ็ต
+                        </button>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-slate-500 font-medium">ใบโอนย้ายถัดไป</div>
+                            <div id="previewNextTransferNo" class="text-sm font-extrabold text-teal-700 mt-0.5">อ-001/2569</div>
+                        </div>
+                        <button type="button" class="reset-doc-seq-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 font-semibold transition-colors" data-target="transfer" title="รีเซ็ตเลขรันใบโอนย้าย">
+                            รีเซ็ต
+                        </button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-400">ระบบจะรันเลขต่อกันอัตโนมัติตามปี พ.ศ. ปัจจุบัน และรีเซ็ตเป็น 001 อัตโนมัติเมื่อขึ้นปี พ.ศ. ใหม่ หรือผู้ดูแลระบบสามารถกดปุ่ม "รีเซ็ต" เพื่อกำหนดเลขเริ่มต้นใหม่ได้เองทุกเมื่อ</p>
+            </div>
+
+            <!-- ส่วนที่ 4: การแจ้งเตือนอัตโนมัติ (Email / Telegram Bot / LINE Messaging API) -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
+                            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                        </span>
+                        <h3 class="text-base font-bold text-slate-800">การแจ้งเตือนงานซ่อมอัตโนมัติ (Email / Telegram Bot / LINE OA)</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="views/notification-guide.html" target="_blank"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> คู่มือการตั้งค่า (ทีละขั้นตอน)
+                        </a>
+                        <button type="button" id="testNotificationBtn"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold transition-colors">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> ทดสอบส่งการแจ้งเตือน
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label for="notifyEmails" class="block text-xs font-semibold text-slate-700 mb-1.5">อีเมลรับแจ้งเตือนอัตโนมัติ (รองรับหลายอีเมล คั่นด้วยเครื่องหมายจุลภาค `,`)</label>
+                        <input type="text" id="notifyEmails" name="notifyEmails" class="form-input text-sm"
+                            placeholder="เช่น admin@school.ac.th, technician@school.ac.th">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="telegramBotToken" class="block text-xs font-semibold text-slate-700">Telegram Bot Token (จาก @BotFather)</label>
+                            <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-600 hover:underline inline-flex items-center gap-0.5">
+                                สร้าง Token <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                        <input type="text" id="telegramBotToken" name="telegramBotToken" class="form-input text-sm font-mono"
+                            placeholder="เช่น 123456789:ABCDefGhIjKlMnOpQrStUvWxYz">
+                    </div>
+                    <div>
+                        <label for="telegramChatId" class="block text-xs font-semibold text-slate-700 mb-1.5">Telegram Chat ID (กลุ่มช่าง / ผู้ดูแล)</label>
+                        <input type="text" id="telegramChatId" name="telegramChatId" class="form-input text-sm font-mono"
+                            placeholder="เช่น -1001234567890">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="lineChannelAccessToken" class="block text-xs font-semibold text-slate-700">LINE OA Channel Access Token</label>
+                            <a href="https://developers.line.biz/console/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-600 hover:underline inline-flex items-center gap-0.5">
+                                Messaging API <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                        <input type="text" id="lineChannelAccessToken" name="lineChannelAccessToken" class="form-input text-sm font-mono"
+                            placeholder="Channel Access Token จาก LINE Developers">
+                    </div>
+                    <div>
+                        <label for="lineTargetId" class="block text-xs font-semibold text-slate-700 mb-1.5">LINE Group ID / User ID ปลายทาง</label>
+                        <input type="text" id="lineTargetId" name="lineTargetId" class="form-input text-sm font-mono"
+                            placeholder="เช่น Cxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="notifyOnRepair" name="notifyOnRepair" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked>
+                            <span class="text-xs font-semibold text-slate-700">ส่งข้อความแจ้งเตือนอัตโนมัติเมื่อมีการแจ้งซ่อมใหม่ หรือเมื่อซ่อมเสร็จสิ้น</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button Row -->
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-5 border-t border-slate-100">
+                <button type="button" class="test-notification-trigger bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-sm font-bold py-2.5 px-5 rounded-xl flex items-center gap-2 transition-all">
+                    <i data-lucide="send" class="w-4 h-4"></i> ทดสอบส่งการแจ้งเตือน
+                </button>
+                <button type="submit"
+                    class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-bold py-2.5 px-8 rounded-xl shadow-sm shadow-blue-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]">
+                    <i data-lucide="save" class="w-4 h-4"></i> บันทึกการตั้งค่า
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

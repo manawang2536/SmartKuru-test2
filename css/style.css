@@ -1,0 +1,447 @@
+/* ==========================================================================
+   SmartKuru V.2.0.0 - Main Stylesheet
+   ========================================================================== */
+
+body {
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    background-color: #f0f2f5;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Styles for validation errors */
+label.error {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+input.error,
+select.error,
+textarea.error {
+    border-color: #ef4444;
+}
+
+.form-input {
+    display: block;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+    background-color: #ffffff;
+    transition: all 0.15s ease-in-out;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-input:hover:not(:disabled):not(:focus) {
+    border-color: #cbd5e1;
+}
+
+.form-input:disabled,
+.form-input[readonly] {
+    background-color: #f8fafc;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Modern Grouped Sidebar Styles
+   ========================================================================== */
+.sidebar-group-title {
+    font-size: 0.6875rem; /* 11px */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    padding: 0.25rem 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.625rem;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #475569;
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 500;
+    position: relative;
+    user-select: none;
+}
+
+.sidebar-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 0.625rem;
+    color: #64748b;
+    transition: all 0.16s ease-in-out;
+}
+
+.sidebar-link:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.sidebar-link:hover .sidebar-icon-wrapper {
+    color: #2563eb;
+    transform: scale(1.08);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+}
+
+.sidebar-link.active .sidebar-icon-wrapper,
+.sidebar-link.active i,
+.sidebar-link.active svg {
+    color: #ffffff !important;
+}
+
+.sidebar-badge {
+    font-size: 0.6875rem; /* 11px */
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    line-height: 1.2;
+}
+
+/* ==========================================================================
+   Accordion & Sub-menu Slide Styles
+   ========================================================================== */
+.sidebar-accordion-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.525rem 0.625rem;
+    border-radius: 0.625rem;
+    color: #475569;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: all 0.16s ease-in-out;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sidebar-accordion-btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.sidebar-accordion-btn:hover .sidebar-icon-wrapper {
+    color: #2563eb;
+    transform: scale(1.08);
+}
+
+.sidebar-accordion-btn[aria-expanded="true"] {
+    color: #1d4ed8;
+    background-color: #f8fafc;
+}
+
+.sidebar-accordion-btn[aria-expanded="true"] .sidebar-icon-wrapper {
+    color: #2563eb;
+}
+
+.sidebar-chevron {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #94a3b8;
+}
+
+.sidebar-chevron.rotate-180 {
+    transform: rotate(180deg);
+    color: #2563eb;
+}
+
+/* กล่อง Submenu ย่อย มีเส้น Guide Line นำสายตาด้านซ้าย */
+.sidebar-submenu {
+    display: none;
+    margin-left: 0.875rem;
+    padding-left: 0.625rem;
+    border-left: 1.5px solid #e2e8f0;
+    margin-top: 0.25rem;
+    margin-bottom: 0.375rem;
+}
+
+/* ลิงก์เมนูย่อย Sub-menu Link */
+.sidebar-sublink {
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.55rem !important;
+    border-radius: 0.5rem !important;
+    color: #64748b;
+}
+
+.sidebar-sublink:hover {
+    color: #0f172a;
+    background-color: #f1f5f9;
+}
+
+.sidebar-sublink.active {
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    font-weight: 600;
+    box-shadow: none !important;
+    border: 1px solid #dbeafe;
+}
+
+.sidebar-sublink.active .sidebar-icon-wrapper,
+.sidebar-sublink.active i,
+.sidebar-sublink.active svg {
+    color: #2563eb !important;
+}
+
+/* View visibility */
+.view-content {
+    display: none;
+}
+
+.view-content.active {
+    display: block;
+}
+
+/* Image Preview Styles */
+.image-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.image-preview {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border-radius: 9999px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.remove-image-btn:hover {
+    background-color: rgba(239, 68, 68, 1);
+}
+
+/* Modal transition */
+.modal-transition {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Custom CSS for Select2 to match Tailwind */
+.select2-container--default .select2-selection--single {
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    height: calc(2.25rem + 2px);
+    padding: 0.25rem 0.5rem;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 1.75rem;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 2.25rem;
+}
+
+.select2-dropdown {
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+}
+
+/* Modern Loading Status - Floating Bottom-Right Toast/Card */
+.loadingoverlay {
+    background: transparent !important;
+    pointer-events: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.loadingoverlay_element {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+
+    background: #ffffff !important;
+    padding: 12px 20px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.9) !important;
+    border: 1px solid rgba(226, 232, 240, 0.95) !important;
+
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    z-index: 99999 !important;
+    animation: slideInFromBottomRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.loadingoverlay_text {
+    font-family: 'Sarabun', 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin: 0 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+.smartkuru-mini-spin {
+    transform-origin: 16px 16px;
+    animation: smartkuruSpin 1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+
+@keyframes smartkuruSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideInFromBottomRight {
+    0% {
+        transform: translateY(16px) scale(0.92);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@media (min-width: 769px) {
+    #sidebar {
+        transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+    }
+
+    #sidebar.desktop-collapsed {
+        margin-left: -16rem;
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        position: fixed;
+        z-index: 40;
+        height: 100%;
+    }
+
+    #sidebar.open {
+        transform: translateX(0);
+    }
+
+    #mobile-menu-button {
+        display: block;
+    }
+
+    #top-bar {
+        display: flex;
+    }
+
+    main {
+        background-color: #f0f2f5;
+    }
+}
+
+#sidebar-overlay {
+    transition: opacity 0.3s ease-in-out;
+}
+
+#sidebar-overlay.open {
+    display: block;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Executive Profile Styles
+   ========================================================================== */
+.profile-nav-tab {
+    cursor: pointer;
+    user-select: none;
+}
+
+.profile-nav-tab.active {
+    border-color: #2563eb !important;
+    color: #2563eb !important;
+}
+
+.profile-tab-content {
+    animation: profileFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes profileFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

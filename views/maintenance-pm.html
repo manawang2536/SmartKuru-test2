@@ -1,0 +1,158 @@
+<!-- ==========================================================================
+     SmartKuru V.5.12 - ติดตามวันหมดประกัน & รอบบำรุงรักษาเชิงป้องกัน (Warranty & PM)
+     ========================================================================== -->
+<div id="maintenance-pm-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span>บริการและตรวจสอบ</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-teal-600 font-medium">ประกัน &amp; บำรุงรักษา (PM)</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-600 to-cyan-600 text-white flex items-center justify-center shadow-sm shadow-teal-500/20">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </span>
+                ติดตามวันหมดประกัน &amp; แผนบำรุงรักษา (PM)
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">แจ้งเตือนครุภัณฑ์ใกล้หมดประกันล่วงหน้า 30 วัน และติดตามรอบบำรุงรักษาประจำปี เช่น ล้างแอร์ ตรวจถังดับเพลิง เครื่องกรองน้ำ</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="checkWarrantyPmAlertBtn" type="button"
+                class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-colors">
+                <i data-lucide="bell-ring" class="w-4 h-4"></i> แจ้งเตือนประกัน &amp; PM
+            </button>
+            <button id="addPmPlanBtn" type="button"
+                class="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white text-xs sm:text-sm font-bold py-2.5 px-5 rounded-xl shadow-sm shadow-teal-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> เพิ่มรอบบำรุงรักษา (PM)
+            </button>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="clock-alert" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-amber-700 font-semibold">ใกล้หมดประกัน (30 วัน)</p>
+                <p id="pmKpiExpiringWarranty" class="text-2xl font-extrabold text-amber-600">0</p>
+            </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-slate-500 font-medium">ยังอยู่ในประกัน</p>
+                <p id="pmKpiActiveWarranty" class="text-2xl font-extrabold text-emerald-700">0</p>
+            </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-rose-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-rose-600 font-semibold">รอบ PM ถึง/เกินกำหนด</p>
+                <p id="pmKpiDuePlans" class="text-2xl font-extrabold text-rose-600">0</p>
+            </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs text-slate-500 font-medium">แผนบำรุงรักษาทั้งหมด</p>
+                <p id="pmKpiTotalPlans" class="text-2xl font-extrabold text-slate-800">0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+            <button type="button" class="pm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-xs flex items-center gap-2 transition-colors" data-tab="warranty">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> ติดตามวันหมดประกันครุภัณฑ์
+            </button>
+            <button type="button" class="pm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center gap-2 transition-colors" data-tab="pm">
+                <i data-lucide="calendar-check-2" class="w-4 h-4"></i> แผนบำรุงรักษาเชิงป้องกัน (PM)
+            </button>
+        </div>
+
+        <!-- TAB 1: Warranty Tracker -->
+        <div id="pmTabWarranty" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="warrantySearchInput" class="form-input pl-9 text-sm" placeholder="ค้นหาจากรหัสครุภัณฑ์, ชื่อครุภัณฑ์, สถานที่ตั้ง หรือผู้ขาย...">
+                </div>
+                <select id="warrantyStatusFilter" class="form-input text-sm">
+                    <option value="">-- สถานะประกันทั้งหมด --</option>
+                    <option value="expiring">ใกล้หมดประกัน (ภายใน 30 วัน)</option>
+                    <option value="active">ยังอยู่ในประกัน</option>
+                    <option value="expired">หมดประกันแล้ว</option>
+                </select>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-slate-600">
+                        <tr>
+                            <th class="p-3 text-left text-xs font-semibold uppercase">ครุภัณฑ์</th>
+                            <th class="p-3 text-left text-xs font-semibold uppercase">สถานที่ตั้ง / ผู้ดูแล</th>
+                            <th class="p-3 text-left text-xs font-semibold uppercase">ผู้ขาย / เบอร์ติดต่อ</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">วันที่ได้มา</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">วันหมดประกัน</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">สถานะประกัน</th>
+                        </tr>
+                    </thead>
+                    <tbody id="warrantyTableBody" class="divide-y divide-slate-100 bg-white">
+                        <tr>
+                            <td colspan="6" class="p-8 text-center text-slate-400">ยังไม่มีครุภัณฑ์ที่ระบุวันหมดประกัน</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: Preventive Maintenance Plans -->
+        <div id="pmTabPlans" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="pmSearchInput" class="form-input pl-9 text-sm" placeholder="ค้นหาจากงานบำรุงรักษา (เช่น ล้างแอร์), รหัสครุภัณฑ์, สถานที่ตั้ง...">
+                </div>
+                <select id="pmStatusFilter" class="form-input text-sm">
+                    <option value="">-- สถานะแผน PM ทั้งหมด --</option>
+                    <option value="due">ถึงกำหนด / เกินกำหนด (ภายใน 15 วัน)</option>
+                    <option value="upcoming">ยังไม่ถึงกำหนด</option>
+                </select>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-slate-600">
+                        <tr>
+                            <th class="p-3 text-left text-xs font-semibold uppercase">งานบำรุงรักษา (PM)</th>
+                            <th class="p-3 text-left text-xs font-semibold uppercase">ครุภัณฑ์ / สถานที่ตั้ง</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">รอบทำทุก</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">ทำล่าสุด</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">กำหนดครั้งถัดไป</th>
+                            <th class="p-3 text-center text-xs font-semibold uppercase">ดำเนินการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pmPlansTableBody" class="divide-y divide-slate-100 bg-white">
+                        <tr>
+                            <td colspan="6" class="p-8 text-center text-slate-400">ยังไม่มีแผนบำรุงรักษาเชิงป้องกัน (PM)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

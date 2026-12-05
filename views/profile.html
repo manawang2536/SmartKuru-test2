@@ -1,0 +1,432 @@
+<!-- ==========================================================================
+     SmartKuru V.2.0.0 - Executive Profile & Account Management View
+     ========================================================================== -->
+<div id="profile-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-blue-600 font-medium">บัญชีของฉัน</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                </span>
+                ข้อมูลส่วนตัวและบัญชีผู้ใช้
+            </h1>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>สถานะ: บัญชีปกติ</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 1. Hero Profile Identity Card (Glassmorphic & Executive Style) -->
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <!-- Cover Art Banner -->
+        <div class="h-28 sm:h-32 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 relative px-6 py-4 flex items-start justify-end overflow-hidden">
+            <!-- Decorative Background Grid Pattern -->
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute left-10 -bottom-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <!-- Cover Text Badge (ตำแหน่งมุมขวาบน ปลอดภัย ไม่ทับซ้อนกับโปรไฟล์) -->
+            <div class="relative z-10 hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-medium">
+                <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>ระบบรักษาความปลอดภัย SmartKuru V.5.22</span>
+            </div>
+        </div>
+
+        <!-- Identity & Stats Body Row (จัดวางบนพื้นหลังขาว ชัดเจน ไม่ทับซ้อน) -->
+        <div class="px-6 sm:px-8 pb-6 pt-0 relative">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                
+                <!-- ฝั่งซ้าย: รูปประจำตัว Avatar และข้อมูลผู้ใช้งาน (อยู่บนพื้นขาวทั้งหมด ตัวหนังสือคมชัด) -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+                    <!-- สัญลักษณ์อักษรย่อประจำตัวผู้ใช้ (Initials Badge) หรูหรา เรียบง่าย -->
+                    <div class="relative -mt-14 sm:-mt-16 flex-shrink-0 z-20">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white p-1.5 shadow-xl ring-4 ring-white">
+                            <div class="w-full h-full rounded-xl overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 flex items-center justify-center text-white shadow-inner">
+                                <span id="profileAvatarInitial" class="text-3xl sm:text-4xl font-black uppercase select-none tracking-wider">A</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ข้อมูลชื่อ สิทธิ์ และหน่วยงาน (อยู่บนพื้นหลังสีขาว ตัวหนังสือสีเข้ม อ่านง่าย 100%) -->
+                    <div class="pt-2 sm:pt-3 space-y-2">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <h2 id="profileCardName" class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight leading-tight">-</h2>
+                            <i data-lucide="badge-check" class="w-6 h-6 text-blue-600 fill-blue-50" title="บัญชียืนยันตัวตนแล้ว"></i>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+                            <span id="profileCardUsername" class="font-mono text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">@username</span>
+                            <span id="profileCardRole" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                <span>ผู้ใช้งาน</span>
+                            </span>
+                            <span id="profileCardOrg" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-slate-600 bg-slate-50 border border-slate-200">
+                                <i data-lucide="school" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span>โรงเรียนบ้านประถมศึกษา</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: การ์ดสถิติ 3 ช่อง (วางบนการ์ดด้านล่างอย่างเป็นระเบียบ ไม่ทับซ้อน) -->
+                <div class="grid grid-cols-3 gap-3 bg-slate-50/90 p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 sm:min-w-[340px]">
+                    <div class="text-center p-2.5 rounded-xl bg-white shadow-2xs border border-slate-100">
+                        <p id="profileStatAssets" class="text-xl sm:text-2xl font-black text-blue-600 leading-none">0</p>
+                        <p class="text-[11px] font-semibold text-slate-500 mt-1">ครุภัณฑ์ในดูแล</p>
+                    </div>
+                    <div class="text-center p-2.5 rounded-xl bg-white shadow-2xs border border-slate-100">
+                        <p id="profileStatRepairs" class="text-xl sm:text-2xl font-black text-amber-600 leading-none">0</p>
+                        <p class="text-[11px] font-semibold text-slate-500 mt-1">รายการแจ้งซ่อม</p>
+                    </div>
+                    <div class="text-center p-2.5 rounded-xl bg-white shadow-2xs border border-slate-100">
+                        <p id="profileStatInspections" class="text-xl sm:text-2xl font-black text-emerald-600 leading-none">0</p>
+                        <p class="text-[11px] font-semibold text-slate-500 mt-1">ตรวจนับแล้ว</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Segmented Navigation Tabs (สลับโหมดข้อมูล / ความปลอดภัย) -->
+    <div class="flex items-center justify-between border-b border-slate-200">
+        <div class="flex gap-2 sm:gap-4 -mb-px">
+            <button type="button" class="profile-nav-tab active flex items-center gap-2 py-3 px-4 border-b-2 border-blue-600 text-blue-600 font-bold text-sm transition-all" data-tab="tab-personal">
+                <i data-lucide="user" class="w-4 h-4"></i>
+                <span>ข้อมูลทั่วไปและติดต่อ</span>
+            </button>
+            <button type="button" class="profile-nav-tab flex items-center gap-2 py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-semibold text-sm transition-all" data-tab="tab-security">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>ความปลอดภัย & รหัสผ่าน</span>
+            </button>
+            <button type="button" class="profile-nav-tab flex items-center gap-2 py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-semibold text-sm transition-all" data-tab="tab-overview">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span>สถิติและสิทธิ์ใช้งาน</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. Form Content Container -->
+    <form id="profile-form" method="POST" onsubmit="return false;" class="space-y-6">
+
+        <!-- TAB 1: ข้อมูลทั่วไปและช่องทางติดต่อ -->
+        <div id="tab-personal" class="profile-tab-content space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- บัตรข้อมูลพื้นฐาน -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <i data-lucide="id-card" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="text-base font-bold text-slate-800">รายละเอียดข้อมูลส่วนตัว</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">* จำเป็นต้องระบุ</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- ชื่อผู้ใช้ (Readonly) -->
+                        <div>
+                            <label for="profileUsername" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                                <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span>ชื่อผู้ใช้ (Username)</span>
+                            </label>
+                            <input type="text" id="profileUsername" name="profileUsername"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 font-mono text-sm cursor-not-allowed select-all"
+                                readonly disabled title="ไม่สามารถเปลี่ยนชื่อผู้ใช้ได้">
+                            <p class="text-[11px] text-slate-400 mt-1">ใช้สำหรับลงชื่อเข้าใช้งานระบบ</p>
+                        </div>
+
+                        <!-- ชื่อ-นามสกุล -->
+                        <div>
+                            <label for="profileName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                ชื่อ - นามสกุล <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="profileName" name="profileName" required
+                                    class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-800 transition-all"
+                                    placeholder="กรอกชื่อ-นามสกุล">
+                            </div>
+                        </div>
+
+                        <!-- อีเมล -->
+                        <div>
+                            <label for="profileEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                อีเมล (E-mail) <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="email" id="profileEmail" name="profileEmail" required
+                                    class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-800 transition-all"
+                                    placeholder="example@mail.com">
+                            </div>
+                        </div>
+
+                        <!-- เบอร์โทรศัพท์ -->
+                        <div>
+                            <label for="profilePhone" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                หมายเลขโทรศัพท์ติดต่อ
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="phone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="tel" id="profilePhone" name="profilePhone"
+                                    class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-800 transition-all"
+                                    placeholder="เช่น 0812345678">
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มงาน / กลุ่มสาระการเรียนรู้ -->
+                        <div class="sm:col-span-2">
+                            <label for="profileGroup" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                กลุ่มงาน / กลุ่มสาระการเรียนรู้ / แผนก
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="building-2" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="profileGroup" name="profileGroup"
+                                    class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-800 transition-all"
+                                    placeholder="เช่น กลุ่มบริหารงานงบประมาณและพัสดุ / กลุ่มสาระฯ วิทยาศาสตร์และเทคโนโลยี">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การ์ดสรุปย่อและช่องทางติดต่อด่วน -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100">
+                        <i data-lucide="contact" class="w-4 h-4 text-indigo-600"></i> สรุปข้อมูลติดต่อปัจจุบัน
+                    </h3>
+                    
+                    <div class="space-y-3.5 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                            <span class="text-slate-400 block font-medium">อีเมลหลัก</span>
+                            <span id="profileCardEmail" class="font-semibold text-slate-800 block truncate">-</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                            <span class="text-slate-400 block font-medium">เบอร์โทรศัพท์</span>
+                            <span id="profileCardPhone" class="font-semibold text-slate-800 block">-</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                            <span class="text-slate-400 block font-medium">กลุ่มงาน / สังกัด</span>
+                            <span id="profileCardGroup" class="font-semibold text-slate-800 block">-</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3 text-xs text-blue-800 flex items-start gap-2">
+                            <i data-lucide="info" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <p>ข้อมูลนี้จะแสดงในรายงานการตรวจนับครุภัณฑ์ และบันทึกประวัติการส่งซ่อม</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB 2: ความปลอดภัยและรหัสผ่าน -->
+        <div id="tab-security" class="profile-tab-content space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- การ์ดฟอร์มรหัสผ่านใหม่ -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="key-round" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-800">เปลี่ยนรหัสผ่านเข้าสู่ระบบ</h3>
+                                <p class="text-xs text-slate-500">เว้นว่างไว้หากต้องการใช้รหัสผ่านเดิมต่อไป</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- รหัสผ่านใหม่ -->
+                        <div>
+                            <label for="profileNewPassword" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="password" id="profileNewPassword" name="profileNewPassword" autocomplete="new-password"
+                                    class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-800 transition-all"
+                                    placeholder="••••••••">
+                                <button type="button" class="btn-toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none" data-target="#profileNewPassword">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ยืนยันรหัสผ่านใหม่ -->
+                        <div>
+                            <label for="profileConfirmPassword" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                ยืนยันรหัสผ่านใหม่อีกครั้ง
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="check-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="password" id="profileConfirmPassword" name="profileConfirmPassword" autocomplete="new-password"
+                                    class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm text-slate-800 transition-all"
+                                    placeholder="••••••••">
+                                <button type="button" class="btn-toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none" data-target="#profileConfirmPassword">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/60 flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                        <div class="text-xs text-amber-900 space-y-1">
+                            <p class="font-semibold">ข้อแนะนำในการตั้งรหัสผ่าน:</p>
+                            <ul class="list-disc list-inside space-y-0.5 text-amber-800/90 pl-1">
+                                <li>ต้องมีความยาวอย่างน้อย 6 ตัวอักษรขึ้นไป</li>
+                                <li>ไม่ควรใช้ข้อมูลส่วนตัว เช่น วันเกิด หรือเบอร์โทรศัพท์</li>
+                                <li>เมื่อบันทึกแล้ว จะสามารถใช้รหัสผ่านใหม่ได้ในทันที</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การ์ดสถานะความปลอดภัย -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> การป้องกันและความปลอดภัย
+                    </h3>
+                    
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50">
+                            <span class="text-slate-600 font-medium">การเข้ารหัสฐานข้อมูล</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-[11px]">เปิดใช้งาน</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50">
+                            <span class="text-slate-600 font-medium">การยืนยันเซสชัน (Token)</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-[11px]">ปลอดภัย</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50">
+                            <span class="text-slate-600 font-medium">สิทธิ์การเข้าถึงข้อมูล</span>
+                            <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold text-[11px]">ตามบทบาท</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB 3: สถิติและสิทธิ์ใช้งาน -->
+        <div id="tab-overview" class="profile-tab-content space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100">
+                        <i data-lucide="pie-chart" class="w-5 h-5 text-blue-600"></i> สรุปบทบาทและขอบเขตความรับผิดชอบ
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-blue-800">ครุภัณฑ์ที่ถือครอง</span>
+                                <i data-lucide="package" class="w-4 h-4 text-blue-600"></i>
+                            </div>
+                            <div class="mt-4">
+                                <span id="profileOverviewAssetCount" class="text-2xl font-black text-blue-700">0</span>
+                                <span class="text-xs text-blue-600 ml-1">รายการ</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-amber-800">แจ้งซ่อมแล้ว</span>
+                                <i data-lucide="wrench" class="w-4 h-4 text-amber-600"></i>
+                            </div>
+                            <div class="mt-4">
+                                <span id="profileOverviewRepairCount" class="text-2xl font-black text-amber-700">0</span>
+                                <span class="text-xs text-amber-600 ml-1">ครั้ง</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-emerald-800">ดำเนินการตรวจนับ</span>
+                                <i data-lucide="scan" class="w-4 h-4 text-emerald-600"></i>
+                            </div>
+                            <div class="mt-4">
+                                <span id="profileOverviewInspectionCount" class="text-2xl font-black text-emerald-700">0</span>
+                                <span class="text-xs text-emerald-600 ml-1">รายการ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 mt-4 text-xs text-slate-600 space-y-2">
+                        <p class="font-bold text-slate-700">สิทธิพิเศษของบัญชีนี้:</p>
+                        <p id="profileRoleDescription" class="leading-relaxed text-slate-500">
+                            สามารถเข้าถึง จัดการ บันทึก และออกรายงานครุภัณฑ์ตามสิทธิ์ที่ผู้ดูแลระบบกำหนด
+                        </p>
+                    </div>
+                </div>
+
+                <!-- การ์ดทางลัดเมนู -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i> ทางลัดที่เกี่ยวข้อง
+                    </h3>
+                    <div class="space-y-2">
+                        <a href="#/views/asset-management.html" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-medium transition-all group">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="package" class="w-4 h-4 text-slate-400 group-hover:text-blue-600"></i>
+                                <span>เปิดดูทะเบียนครุภัณฑ์</span>
+                            </span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                        <a href="#/views/asset-inspection.html" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-medium transition-all group">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="scan" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600"></i>
+                                <span>ตรวจสอบครุภัณฑ์</span>
+                            </span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                        <a href="#/views/reports.html" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-violet-50 text-slate-700 hover:text-violet-700 text-xs font-medium transition-all group">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-slate-400 group-hover:text-violet-600"></i>
+                                <span>ดูรายงานสรุปประจำปี</span>
+                            </span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4. Sticky / Action Bar -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-slate-500 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <span>ข้อมูลทั้งหมดถูกเชื่อมโยงและซิงค์กับ Google Sheets แบบ Real-time</span>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <button type="button" id="profileResetBtn"
+                    class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-all">
+                    คืนค่าเดิม
+                </button>
+                <button type="submit" id="profileSaveBtn"
+                    class="flex-1 sm:flex-none px-7 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white text-xs font-bold shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 transition-all transform active:scale-95">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>บันทึกการเปลี่ยนแปลง</span>
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+</div>

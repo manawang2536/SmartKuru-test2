@@ -1,0 +1,53 @@
+<!-- ==========================================================================
+     SmartKuru V.2.0.0 - Executive Generic Management View
+     (ประเภทครุภัณฑ์, สถานที่ตั้ง, รายการแจ้งซ่อม, ช่วงเวลาตรวจสอบ, จัดการผู้ใช้)
+     ========================================================================== -->
+<div id="generic-management-view" class="view-content space-y-6">
+
+    <!-- Top Header & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+                <span>หน้าหลัก</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span>ข้อมูลระบบ</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span id="generic-view-breadcrumb" class="text-blue-600 font-medium">จัดการข้อมูล</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/20">
+                    <i id="generic-view-icon" class="w-5 h-5"></i>
+                </span>
+                <span id="generic-view-title"></span>
+            </h1>
+            <p id="generic-view-desc" class="text-xs text-slate-500 mt-1">จัดการ เพิ่ม แก้ไข และลบข้อมูลในหมวดหมู่ที่เลือก</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="generic-add-new-btn" type="button"
+                class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-semibold py-2.5 px-5 rounded-xl shadow-sm shadow-blue-500/20 transition-all flex items-center gap-2 hover:scale-[1.02]">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span id="generic-add-new-btn-text"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Table & Search Container Card -->
+    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+        <!-- Quick Search Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative w-full max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="genericSearchInput" class="form-input pl-10 text-sm" placeholder="พิมพ์คำค้นหาในตาราง...">
+            </div>
+            <div id="genericCountBadge" class="text-xs font-semibold text-slate-500"></div>
+        </div>
+
+        <!-- Responsive Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200/80 overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead id="generic-table-head" class="bg-slate-50"></thead>
+                <tbody id="generic-table-body" class="bg-white divide-y divide-slate-100"></tbody>
+            </table>
+        </div>
+    </div>
+</div>

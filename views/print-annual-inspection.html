@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบรายงานผลการตรวจสอบพัสดุประจำปีงบประมาณ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- กำหนดขนาดหน้ากระดาษ (Landscape / Portrait) จะถูกปรับอัตโนมัติตามที่เลือก -->
+    <style id="dynamicPageStyle">
+        @page {
+            size: A4 landscape;
+            margin: 8mm 10mm;
+        }
+    </style>
+
+    <style>
+        /* =====================================================================
+           สไตล์เอกสารรายงานผลการตรวจสอบพัสดุประจำปี (สามารถปรับแต่งได้อิสระ)
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', 'TH SarabunPSK', sans-serif;
+            color: #0f172a;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        /* แถบเครื่องมือด้านบน (ไม่แสดงตอนสั่งพิมพ์) */
+        .print-toolbar {
+            max-width: 297mm;
+            margin: 0 auto 14px auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+
+        .print-toolbar-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-toolbar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-toolbar {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-print {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-print:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-close {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-close:hover {
+            background: #cbd5e1;
+        }
+
+        /* แผ่นกระดาษเอกสาร */
+        .page-sheet {
+            max-width: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 12mm 14mm;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+            position: relative;
+        }
+
+        .page-sheet.is-portrait {
+            max-width: 210mm;
+        }
+
+        /* ส่วนหัวกระดาษแบบชิดซ้าย-ขวา (Left: โลโก้ + หัวเรื่อง | Right: แบบที่ 2 + โรงเรียน + ปีงบประมาณ) */
+        .doc-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #1e293b;
+        }
+
+        .doc-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .school-logo {
+            height: 58px;
+            width: 58px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .doc-title-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .doc-ministry {
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .doc-title {
+            font-size: 23px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: 0.3px;
+        }
+
+        .doc-header-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .form-code-badge {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #0f172a;
+            background: #f1f5f9;
+            border: 1px solid #94a3b8;
+            padding: 1px 10px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+        }
+
+        .doc-org {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        .doc-meta {
+            font-size: 12px;
+            color: #475569;
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        /* หัวข้อแต่ละส่วน */
+        .section-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1e3a8a;
+            background: #eff6ff;
+            padding: 6px 10px;
+            border-left: 4px solid #2563eb;
+            margin: 16px 0 8px 0;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* ตารางข้อมูล */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+        }
+
+        /* ตารางแบบที่ 2 ทะเบียนครุภัณฑ์ (สไตล์มาตรฐานราชการ สพฐ. ตามภาพแนบ) */
+        .ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 11px;
+            line-height: 1.35;
+        }
+
+        .ledger-table th, .ledger-table td {
+            border: 1px solid #334155;
+            padding: 4px 3px;
+            vertical-align: top;
+        }
+
+        .ledger-table th {
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 11px;
+        }
+
+        .ledger-table td {
+            color: #1e293b;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-footer-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid #94a3b8;
+            padding: 5px 7px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+        }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-mono { font-family: inherit; }
+
+        /* สีสถานะการตรวจนับ */
+        .badge-normal { color: #15803d; font-weight: 700; }
+        .badge-damaged { color: #c2410c; font-weight: 700; }
+        .badge-deteriorated { color: #7e22ce; font-weight: 700; }
+        .badge-lost { color: #b91c1c; font-weight: 800; background: #fee2e2; padding: 1px 5px; border-radius: 4px; }
+        .badge-unchecked { color: #64748b; font-style: italic; }
+
+        .summary-table td { padding: 6px 8px; }
+        .summary-table .subtotal-row td { background: #f1f5f9; font-weight: 700; }
+        .summary-table .total-row td { background: #f8fafc; font-weight: 800; border-top: 2px solid #334155; }
+
+        /* กล่องข้อสังเกตและข้อเสนอแนะ */
+        .observations-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 12.5px;
+            line-height: 1.65;
+            margin: 14px 0;
+            page-break-inside: avoid;
+        }
+
+        .observations-box ol {
+            margin: 4px 0 0 20px;
+            padding: 0;
+        }
+
+        .observations-box li {
+            margin-bottom: 2px;
+        }
+
+        /* ส่วนลงลายมือชื่อคณะกรรมการ */
+        .signature-section {
+            page-break-inside: avoid;
+            margin-top: 16px;
+        }
+
+        .comm-table {
+            width: 100%;
+            border: none;
+            margin-bottom: 16px;
+        }
+
+        .comm-table td {
+            border: none;
+            width: 25%;
+            text-align: center;
+            padding: 6px 4px;
+            vertical-align: top;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .sign-dot-line {
+            display: inline-block;
+            border-top: 1px dotted #475569;
+            width: 65%;
+            margin-top: 34px;
+            vertical-align: bottom;
+        }
+
+        /* กรอบคำสั่งและความเห็นของผู้อำนวยการ */
+        .director-box {
+            border: 1.5px solid #475569;
+            border-radius: 6px;
+            padding: 14px 18px;
+            width: 75%;
+            margin: 10px auto 0 auto;
+            font-size: 12.5px;
+            page-break-inside: avoid;
+        }
+
+        .page-sheet.is-portrait .director-box {
+            width: 90%;
+        }
+
+        /* ท้ายกระดาษ */
+        .print-footer {
+            font-size: 10.5px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 18px;
+            padding-top: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* การจัดสัดส่วนหน้า 1 (ส่วนที่ 1) ให้พอดี 1 หน้า A4 แนวนอนเสมอ */
+        .section1-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .section1-page .doc-header-bar {
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+
+        .section1-page .school-logo {
+            height: 48px;
+            width: 48px;
+        }
+
+        .section1-page .section-title {
+            margin: 4px 0 5px 0;
+            padding: 4px 10px;
+            font-size: 13px;
+        }
+
+        .section1-page .summary-table {
+            margin-bottom: 6px;
+            font-size: 11.5px;
+        }
+
+        .section1-page .summary-table th,
+        .section1-page .summary-table td {
+            padding: 3.5px 6px;
+            line-height: 1.3;
+        }
+
+        .section1-page .observations-box {
+            padding: 6px 12px;
+            font-size: 11.5px;
+            line-height: 1.4;
+            margin: 6px 0;
+        }
+
+        .section1-page .observations-box li {
+            margin-bottom: 1px;
+        }
+
+        .section1-page .signature-section {
+            margin-top: 4px;
+        }
+
+        .section1-page .comm-table {
+            margin-bottom: 6px;
+        }
+
+        .section1-page .comm-table td {
+            padding: 2px 4px;
+            font-size: 11.5px;
+            line-height: 1.35;
+        }
+
+        .section1-page .sign-dot-line {
+            margin-top: 20px;
+        }
+
+        .section1-page .director-box {
+            padding: 7px 14px;
+            font-size: 11.5px;
+            line-height: 1.4;
+            margin-top: 4px;
+            width: 78%;
+        }
+
+        /* การแบ่งหน้า (แยกส่วนที่ 1 และส่วนที่ 2 คนละหน้า) */
+        .section-page-break {
+            page-break-before: always;
+            break-before: page;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 2px dashed #cbd5e1;
+        }
+
+        .section-page-break.no-page-break {
+            page-break-before: auto;
+            break-before: auto;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        /* แถวหัวกระดาษที่ทำซ้ำทุกหน้าภายใน thead ของตารางแบบที่ 2 */
+        .ledger-table tr.repeat-header-row th.repeat-header-cell {
+            border: none !important;
+            background: #ffffff !important;
+            padding: 0 0 8px 0 !important;
+            text-align: left !important;
+            font-weight: normal !important;
+        }
+
+        /* แถวลงนามคณะกรรมการที่ทำซ้ำทุกแผ่นภายใน tfoot ของตารางแบบที่ 2 */
+        .ledger-table tr.repeat-footer-row td.repeat-footer-cell {
+            border: none !important;
+            background: #ffffff !important;
+            padding: 10px 0 0 0 !important;
+        }
+
+        .repeat-comm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .repeat-comm-table td {
+            border: none !important;
+            width: 25%;
+            text-align: center;
+            padding: 4px 4px 0 4px !important;
+            vertical-align: top;
+            font-size: 11px;
+            line-height: 1.35;
+            color: #0f172a;
+        }
+
+        .repeat-comm-table .sign-dot-line {
+            margin-top: 22px;
+            width: 62%;
+        }
+
+        /* ตั้งค่าเฉพาะตอนสั่งพิมพ์ / บันทึก PDF */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-sheet {
+                max-width: 100% !important;
+                margin: 0;
+                padding: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .section-page-break {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบปุ่มสั่งพิมพ์ (จะถูกซ่อนอัตโนมัติเมื่อพิมพ์หรือบันทึก PDF) -->
+    <div class="print-toolbar no-print">
+        <div class="print-toolbar-title">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>แบบที่ 2 ทะเบียนครุภัณฑ์ / แบบรายงานผลการตรวจสอบพัสดุประจำปี พ.ศ. <span data-field="budgetYear">2567</span></span>
+        </div>
+        <div class="print-toolbar-actions">
+            <button type="button" id="toggleLedgerOnlyBtn" class="btn-toolbar" style="background: #0284c7; color: white;" onclick="togglePrintMode()">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>สลับโหมด: แสดงเฉพาะแบบที่ 2 ทะเบียนครุภัณฑ์</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-print" onclick="window.print()">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>พิมพ์เอกสาร / บันทึก PDF</span>
+            </button>
+            <button type="button" class="btn-toolbar btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- เนื้อหาเอกสารหลัก -->
+    <div id="pageSheet" class="page-sheet">
+
+        <!-- =================================================================
+             หน้าที่ 1: ส่วนที่ 1 แบบรายงานผลการตรวจสอบพัสดุประจำปี + ลายมือชื่อ (พอดี 1 หน้า)
+             ================================================================= -->
+        <div class="full-report-only section1-page">
+            <!-- ส่วนหัวกระดาษ หน้า 1 -->
+            <div class="doc-header-bar">
+                <div class="doc-header-left">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2897/2897785.png" class="school-logo school-logo-img" alt="โลโก้โรงเรียน" onerror="this.style.display='none';">
+                    <div class="doc-title-group">
+                        <div class="doc-ministry">สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน</div>
+                        <h1 class="doc-title" style="font-size: 19px;">แบบรายงานผลการตรวจสอบพัสดุประจำปีงบประมาณ พ.ศ. <span data-field="budgetYear">2567</span></h1>
+                        <div style="font-size: 11.5px; color: #475569; font-weight: 600;">ตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 (ข้อ 213)</div>
+                    </div>
+                </div>
+                <div class="doc-header-right">
+                    <div class="form-code-badge">ส่วนที่ 1 : สรุปผล</div>
+                    <div class="doc-org"><span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span> &nbsp;|&nbsp; <span data-field="orgSubtitle">สำนักงานเขตพื้นที่การศึกษาประถมศึกษา</span></div>
+                    <div class="doc-meta">
+                        <span data-field="periodDateRange">ประจำปีงบประมาณ พ.ศ. 2567</span> &nbsp;&bull;&nbsp; รายงาน ณ วันที่ <strong data-field="reportDateText">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 1: ตารางสรุปภาพรวมผลการตรวจสอบ -->
+            <div class="section-title" style="margin-top: 8px;">ส่วนที่ 1: ตารางสรุปผลการตรวจสอบพัสดุ/ครุภัณฑ์ตามสภาพการใช้งาน</div>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">ที่</th>
+                        <th style="width: 34%; text-align: left;">สภาพ / ผลการตรวจสอบ</th>
+                        <th style="width: 14%;">จำนวน (รายการ)</th>
+                        <th style="width: 12%;">ร้อยละ (%)</th>
+                        <th style="width: 16%;">มูลค่ารวม (บาท)</th>
+                        <th style="width: 18%;">แนวทางการดำเนินการตามระเบียบฯ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-center font-mono">1</td>
+                        <td><span class="badge-normal">&bull; สภาพปกติ / ใช้การได้ดี</span></td>
+                        <td class="text-center font-mono" data-field="normalCount">0</td>
+                        <td class="text-center font-mono" data-field="normalPct">0.0%</td>
+                        <td class="text-right font-mono" data-field="normalValue">0.00</td>
+                        <td style="font-size: 11.5px; color: #15803d;">ให้ใช้งานในราชการต่อไป</td>
+                    </tr>
+                    <tr>
+                        <td class="text-center font-mono">2</td>
+                        <td><span class="badge-damaged">&bull; ชำรุด (สามารถซ่อมแซมได้)</span></td>
+                        <td class="text-center font-mono" data-field="damagedCount">0</td>
+                        <td class="text-center font-mono" data-field="damagedPct">0.0%</td>
+                        <td class="text-right font-mono" data-field="damagedValue">0.00</td>
+                        <td style="font-size: 11.5px; color: #c2410c;">จัดสรรงบประมาณซ่อมแซม</td>
+                    </tr>
+                    <tr>
+                        <td class="text-center font-mono">3</td>
+                        <td><span class="badge-deteriorated">&bull; เสื่อมสภาพ / ชำรุดจนไม่คุ้มค่าซ่อม</span></td>
+                        <td class="text-center font-mono" data-field="deterioratedCount">0</td>
+                        <td class="text-center font-mono" data-field="deterioratedPct">0.0%</td>
+                        <td class="text-right font-mono" data-field="deterioratedValue">0.00</td>
+                        <td style="font-size: 11.5px; color: #7e22ce;">ขออนุมัติจำหน่ายออกจากทะเบียน</td>
+                    </tr>
+                    <tr>
+                        <td class="text-center font-mono">4</td>
+                        <td><span class="badge-lost">&bull; สูญหาย / ตรวจนับไม่พบตัว</span></td>
+                        <td class="text-center font-mono" data-field="lostCount">0</td>
+                        <td class="text-center font-mono" data-field="lostPct">0.0%</td>
+                        <td class="text-right font-mono" data-field="lostValue">0.00</td>
+                        <td style="font-size: 11.5px; color: #b91c1c;">แต่งตั้ง กก. สอบหาข้อเท็จจริง</td>
+                    </tr>
+                    <tr class="subtotal-row">
+                        <td colspan="2" style="text-align: right;">รวมพัสดุที่ได้รับการตรวจนับแล้ว:</td>
+                        <td class="text-center font-mono" data-field="checkedCount">0</td>
+                        <td class="text-center font-mono" data-field="checkedPct">0.0%</td>
+                        <td class="text-right font-mono" data-field="checkedValue">0.00</td>
+                        <td class="text-center">-</td>
+                    </tr>
+                    <tr id="uncheckedSummaryRow" style="color: #64748b;">
+                        <td class="text-center font-mono">5</td>
+                        <td><span class="badge-unchecked">&bull; ยังไม่ได้รับการตรวจนับ</span></td>
+                        <td class="text-center font-mono" data-field="uncheckedCount">0</td>
+                        <td class="text-center font-mono" data-field="uncheckedPct">0.0%</td>
+                        <td class="text-right font-mono" data-field="uncheckedValue">0.00</td>
+                        <td style="font-size: 11.5px;">ติดตามตรวจนับเพิ่มเติม</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2" style="text-align: right;">รวมพัสดุทั้งหมดในทะเบียน:</td>
+                        <td class="text-center font-mono" style="color: #1e3a8a;" data-field="totalItemsCount">0</td>
+                        <td class="text-center font-mono">100.0%</td>
+                        <td class="text-right font-mono" style="color: #1e3a8a;" data-field="totalItemsValue">0.00</td>
+                        <td class="text-center" style="font-size: 11.5px;">พัสดุในทะเบียน</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- ข้อสังเกตและข้อเสนอแนะของคณะกรรมการ -->
+            <div class="observations-box" style="margin: 10px 0;">
+                <strong>ข้อสังเกตและข้อเสนอแนะของคณะกรรมการตรวจนับพัสดุประจำปี:</strong><br>
+                คณะกรรมการตรวจนับพัสดุประจำปี ได้ดำเนินการตรวจสอบการรับ-จ่ายพัสดุ และตรวจนับพัสดุคงเหลือ ณ วันสิ้นปีงบประมาณ พ.ศ. <span data-field="budgetYear">2567</span> ตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 ข้อ 213 เรียบร้อยแล้ว ขอรายงานผลและเสนอแนะต่อผู้อำนวยการสถานศึกษา ดังนี้:
+                <ol>
+                    <li>พัสดุ/ครุภัณฑ์ที่อยู่ในสภาพปกติ จำนวน <strong data-field="normalCount">0</strong> รายการ เห็นควรให้ใช้งานในราชการของสถานศึกษาต่อไป</li>
+                    <li>พัสดุ/ครุภัณฑ์ที่ชำรุดสามารถซ่อมแซมได้ จำนวน <strong data-field="damagedCount">0</strong> รายการ เห็นควรให้เจ้าหน้าที่พัสดุดำเนินการจัดสรรงบประมาณซ่อมบำรุงให้อยู่ในสภาพพร้อมใช้งาน</li>
+                    <li>พัสดุ/ครุภัณฑ์ที่ชำรุดจนไม่สามารถซ่อมแซมได้หรือเสื่อมสภาพจนไม่คุ้มค่าซ่อม จำนวน <strong data-field="deterioratedCount">0</strong> รายการ เห็นควรดำเนินการขออนุมัติจำหน่ายออกจากทะเบียนพัสดุตามระเบียบฯ</li>
+                    <li>พัสดุ/ครุภัณฑ์ที่ตรวจนับไม่พบหรือสูญหาย จำนวน <strong data-field="lostCount">0</strong> รายการ เห็นควรแต่งตั้งคณะกรรมการสอบหาข้อเท็จจริงตามระเบียบของทางราชการต่อไป</li>
+                </ol>
+            </div>
+
+            <!-- คณะกรรมการตรวจนับลงลายมือชื่อ (4 ท่าน) + คำสั่ง ผอ. -->
+            <div class="signature-section" style="margin-top: 10px;">
+                <table class="comm-table" style="margin-bottom: 10px;">
+                    <tr>
+                        <td>
+                            <div>(ลงชื่อ) <span class="sign-dot-line" style="margin-top: 26px;"></span></div>
+                            <div style="margin-top: 4px;">( <span data-field="chairmanName">........................................................</span> )</div>
+                            <div style="font-weight: 700; color: #1e3a8a;">ประธานกรรมการ</div>
+                            <div style="color: #64748b; font-size: 11px;" data-field="chairmanPosition">ครู วิทยฐานะชำนาญการพิเศษ</div>
+                        </td>
+                        <td>
+                            <div>(ลงชื่อ) <span class="sign-dot-line" style="margin-top: 26px;"></span></div>
+                            <div style="margin-top: 4px;">( <span data-field="member1Name">........................................................</span> )</div>
+                            <div style="font-weight: 700; color: #1e3a8a;">กรรมการ</div>
+                            <div style="color: #64748b; font-size: 11px;" data-field="member1Position">ครู</div>
+                        </td>
+                        <td>
+                            <div>(ลงชื่อ) <span class="sign-dot-line" style="margin-top: 26px;"></span></div>
+                            <div style="margin-top: 4px;">( <span data-field="member2Name">........................................................</span> )</div>
+                            <div style="font-weight: 700; color: #1e3a8a;">กรรมการ</div>
+                            <div style="color: #64748b; font-size: 11px;" data-field="member2Position">ครู</div>
+                        </td>
+                        <td>
+                            <div>(ลงชื่อ) <span class="sign-dot-line" style="margin-top: 26px;"></span></div>
+                            <div style="margin-top: 4px;">( <span data-field="member3Name">........................................................</span> )</div>
+                            <div style="font-weight: 700; color: #1e3a8a;">กรรมการและเลขานุการ</div>
+                            <div style="color: #64748b; font-size: 11px;" data-field="member3Position">เจ้าหน้าที่พัสดุ / ครู</div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ความเห็นและคำสั่งของผู้อำนวยการโรงเรียน -->
+                <div class="director-box" style="padding: 10px 16px;">
+                    <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">คำสั่ง / ความเห็นของผู้อำนวยการ<span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span>:</div>
+                    <div style="margin-bottom: 2px;">
+                        [ &check; ] ทราบ และเห็นชอบตามรายงานและข้อเสนอแนะของคณะกรรมการ ให้เจ้าหน้าที่พัสดุดำเนินการตามระเบียบกระทรวงการคลังฯ ต่อไป
+                    </div>
+                    <div style="margin-bottom: 10px; color: #64748b;">
+                        [ &nbsp; ] อื่นๆ ......................................................................................................................................................................
+                    </div>
+                    <div style="text-align: center; width: 65%; margin: 0 auto;">
+                        <div>(ลงชื่อ).....................................................................................</div>
+                        <div style="margin-top: 3px;">( <span data-field="directorName">.....................................................................................</span> )</div>
+                        <div style="font-weight: 700; margin-top: 1px;">ผู้อำนวยการ<span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span></div>
+                        <div style="color: #64748b; font-size: 11.5px; margin-top: 2px;">วันที่ ......... เดือน ......................................... พ.ศ. ...............</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             หน้าที่ 2 เป็นต้นไป: ส่วนที่ 2 แบบที่ 2 ทะเบียนครุภัณฑ์ (ทำซ้ำหัวกระดาษทุกหน้า!)
+             ================================================================= -->
+        <div id="section2Container" class="section-page-break">
+            <!-- ตารางแบบที่ 2 ทะเบียนครุภัณฑ์ 15 คอลัมน์ พร้อมแถวหัวกระดาษทำซ้ำทุกหน้าภายใน thead -->
+            <table class="ledger-table" style="font-size: 11px;">
+                <thead>
+                    <!-- แถวที่ 1 ของ thead: ส่วนหัวกระดาษที่จะทำซ้ำทุกหน้าอัตโนมัติเวลาพิมพ์/บันทึก PDF -->
+                    <tr class="repeat-header-row">
+                        <th colspan="15" class="repeat-header-cell">
+                            <div class="doc-header-bar" style="margin-bottom: 6px; padding-bottom: 8px;">
+                                <div class="doc-header-left">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/2897/2897785.png" class="school-logo school-logo-img" alt="โลโก้โรงเรียน" onerror="this.style.display='none';">
+                                    <div class="doc-title-group">
+                                        <div class="doc-ministry">สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน</div>
+                                        <h1 class="doc-title">ทะเบียนครุภัณฑ์</h1>
+                                    </div>
+                                </div>
+                                <div class="doc-header-right">
+                                    <div class="form-code-badge">แบบที่ 2</div>
+                                    <div class="doc-org"><span data-field="orgName">โรงเรียนบ้านประถมศึกษา</span> &nbsp;|&nbsp; <span data-field="orgSubtitle">สำนักงานเขตพื้นที่การศึกษาประถมศึกษา</span></div>
+                                    <div class="doc-meta">
+                                        <span data-field="periodDateRange">ประจำปีงบประมาณ พ.ศ. 2567</span> &nbsp;&bull;&nbsp; บัญชีรายละเอียด (<strong data-field="displayListCount">0</strong> รายการ) &nbsp;&bull;&nbsp; ณ วันที่ <strong data-field="reportDateText">-</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                    <!-- แถวที่ 2 ของ thead: หัวคอลัมน์ทั้ง 15 ช่อง (ทำซ้ำทุกหน้าอัตโนมัติ) -->
+                    <tr>
+                        <th style="width: 3%;">ที่</th>
+                        <th style="width: 6.5%;">วัน เดือน ปี</th>
+                        <th style="width: 9.5%;">เลขที่หรือรหัส</th>
+                        <th style="width: 8%;">ประเภท</th>
+                        <th style="width: 10%;">ชื่อหรือชนิด</th>
+                        <th style="width: 15%;">ยี่ห้อ ชนิด แบบ<br>และขนาด</th>
+                        <th style="width: 6.5%;">หมายเลข<br>ประจำเครื่อง</th>
+                        <th style="width: 7%;">ราคาต่อหน่วย<br>(บาท)</th>
+                        <th style="width: 6.5%;">วิธีการได้มา</th>
+                        <th style="width: 6%;">ประเภทเงิน</th>
+                        <th style="width: 5%;">เลขที่เอกสาร</th>
+                        <th style="width: 8%;">ใช้ประจำที่</th>
+                        <th style="width: 5%;">หลักฐานการจ่าย</th>
+                        <th style="width: 4%;">รายการ<br>เปลี่ยนแปลง</th>
+                        <th style="width: 5%;">หมายเหตุ</th>
+                    </tr>
+                </thead>
+                <tbody id="detailTableBody">
+                    <tr>
+                        <td colspan="15" class="text-center" style="padding: 16px; color: #64748b;">กำลังโหลดข้อมูลรายการครุภัณฑ์...</td>
+                    </tr>
+                </tbody>
+                <!-- ท้ายตาราง tfoot: แถวลงนามคณะกรรมการตรวจนับทั้ง 4 ท่าน ทำซ้ำทุกแผ่นอัตโนมัติ -->
+                <tfoot>
+                    <tr class="repeat-footer-row">
+                        <td colspan="15" class="repeat-footer-cell">
+                            <table class="repeat-comm-table">
+                                <tr>
+                                    <td>
+                                        <div>(ลงชื่อ) <span class="sign-dot-line"></span></div>
+                                        <div style="margin-top: 2px;">( <span data-field="chairmanName">................................................</span> )</div>
+                                        <div style="font-weight: 700; color: #1e3a8a;">ประธานกรรมการ</div>
+                                        <div style="color: #64748b; font-size: 10px;" data-field="chairmanPosition">ครู วิทยฐานะชำนาญการพิเศษ</div>
+                                    </td>
+                                    <td>
+                                        <div>(ลงชื่อ) <span class="sign-dot-line"></span></div>
+                                        <div style="margin-top: 2px;">( <span data-field="member1Name">................................................</span> )</div>
+                                        <div style="font-weight: 700; color: #1e3a8a;">กรรมการ</div>
+                                        <div style="color: #64748b; font-size: 10px;" data-field="member1Position">ครู</div>
+                                    </td>
+                                    <td>
+                                        <div>(ลงชื่อ) <span class="sign-dot-line"></span></div>
+                                        <div style="margin-top: 2px;">( <span data-field="member2Name">................................................</span> )</div>
+                                        <div style="font-weight: 700; color: #1e3a8a;">กรรมการ</div>
+                                        <div style="color: #64748b; font-size: 10px;" data-field="member2Position">ครู</div>
+                                    </td>
+                                    <td>
+                                        <div>(ลงชื่อ) <span class="sign-dot-line"></span></div>
+                                        <div style="margin-top: 2px;">( <span data-field="member3Name">................................................</span> )</div>
+                                        <div style="font-weight: 700; color: #1e3a8a;">กรรมการและเลขานุการ</div>
+                                        <div style="color: #64748b; font-size: 10px;" data-field="member3Position">เจ้าหน้าที่พัสดุ / ครู</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- ท้ายเอกสาร -->
+        <div class="print-footer">
+            <span>ระบบทะเบียนและบริหารจัดการครุภัณฑ์ดิจิทัล SmartKuru (พิมพ์รายงาน: <span data-field="printedAt">-</span>)</span>
+            <span>แบบฟอร์ม สพฐ. / แบบที่ 2 ทะเบียนครุภัณฑ์</span>
+        </div>
+
+    </div>
+
+    <!-- สคริปต์ดึงข้อมูลที่ส่งมาจากระบบ SmartKuru มาเติมลงในแบบฟอร์มอัตโนมัติ -->
+    <script>
+        let isLedgerOnlyMode = false;
+
+        function togglePrintMode() {
+            isLedgerOnlyMode = !isLedgerOnlyMode;
+            const elements = document.querySelectorAll('.full-report-only');
+            elements.forEach(el => {
+                el.style.display = isLedgerOnlyMode ? 'none' : '';
+            });
+            const sec2 = document.getElementById('section2Container');
+            if (sec2) {
+                sec2.classList.toggle('no-page-break', isLedgerOnlyMode);
+            }
+            const btn = document.getElementById('toggleLedgerOnlyBtn');
+            if (btn) {
+                const layersIcon = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
+                btn.innerHTML = isLedgerOnlyMode
+                    ? `${layersIcon}<span>สลับโหมด: แสดงแบบรายงานครบชุด (หน้า 1 สรุป + หน้า 2 ทะเบียน)</span>`
+                    : `${layersIcon}<span>สลับโหมด: แสดงเฉพาะแบบที่ 2 ทะเบียนครุภัณฑ์</span>`;
+                btn.style.background = isLedgerOnlyMode ? '#10b981' : '#0284c7';
+            }
+        }
+
+        (function () {
+            try {
+                const raw = localStorage.getItem('SMARTKURU_PRINT_ANNUAL_REPORT_DATA');
+                if (!raw) return;
+
+                const data = JSON.parse(raw);
+
+                // ตั้งชื่อแท็บเอกสาร
+                document.title = `แบบรายงานผลการตรวจสอบพัสดุประจำปี-${data.budgetYear || ''}`;
+
+                // ตั้งค่าแนวหน้ากระดาษ (Landscape / Portrait)
+                const isPortrait = data.orientation === 'portrait';
+                const pageStyleEl = document.getElementById('dynamicPageStyle');
+                const sheetEl = document.getElementById('pageSheet');
+                if (isPortrait) {
+                    if (pageStyleEl) pageStyleEl.textContent = '@page { size: A4 portrait; margin: 10mm 12mm; }';
+                    if (sheetEl) sheetEl.classList.add('is-portrait');
+                }
+
+                // แสดงโลโก้โรงเรียนทุกส่วนหัวกระดาษ (หน้า 1 และหน้า 2 เป็นต้นไป)
+                if (data.orgLogo) {
+                    document.querySelectorAll('.school-logo-img').forEach(img => {
+                        img.src = data.orgLogo;
+                    });
+                }
+
+                // เติมข้อความทุกฟิลด์ที่มี data-field
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    if (data[key] !== undefined && data[key] !== null && data[key] !== '') {
+                        el.textContent = data[key];
+                    }
+                });
+
+                // ซ่อนแถว "ยังไม่ได้รับการตรวจนับ" หากมีจำนวนเป็น 0
+                const uncheckedRow = document.getElementById('uncheckedSummaryRow');
+                if (uncheckedRow && Number(data.uncheckedCount) === 0) {
+                    uncheckedRow.style.display = 'none';
+                }
+
+                // เติมตารางรายละเอียดครุภัณฑ์
+                const tbody = document.getElementById('detailTableBody');
+                if (tbody && data.detailRowsHtml) {
+                    tbody.innerHTML = data.detailRowsHtml;
+                }
+
+                // แปลงตัวเลขไทย / อารบิก ตามการตั้งค่าขององค์กร
+                const numFmt = localStorage.getItem('SMARTKURU_NUMBER_FORMAT') || 'arabic';
+                const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+                const convertDigits = (str) => {
+                    if (numFmt === 'thai') return str.replace(/[0-9]/g, d => thaiDigits[d]);
+                    return str.replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+                };
+                if (sheetEl) {
+                    const walker = document.createTreeWalker(sheetEl, NodeFilter.SHOW_TEXT, null, false);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        if (node.nodeValue && /[0-9๐-๙]/.test(node.nodeValue)) {
+                            node.nodeValue = convertDigits(node.nodeValue);
+                        }
+                    }
+                }
+
+                // สั่งพิมพ์อัตโนมัติเมื่อเปิดจากปุ่มพิมพ์ในระบบ (?autoprint=1)
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('autoprint') === '1') {
+                    window.addEventListener('load', function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 500);
+                    });
+                }
+            } catch (err) {
+                console.error('Error populating annual inspection report:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
