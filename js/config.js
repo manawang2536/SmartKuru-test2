@@ -6,7 +6,7 @@
  * ใส่ Web App URL ที่ได้จากการ Deploy Google Apps Script (gas/code.gs) ที่นี่
  * ตัวอย่าง: 'https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxxxxxxxxxx/exec'	
  */
-const DEFAULT_GAS_API_URL = 'smartkuru-api-school2.manachai027.workers.dev'; // <--- วางลิงก์ Cloudflare Worker Proxy หรือ Google Apps Script Web App URL ของโรงเรียนที่นี่
+const DEFAULT_GAS_API_URL = 'https://smartkuru-api-school2.manachai027.workers.dev/'; // <--- วางลิงก์ Cloudflare Worker Proxy หรือ Google Apps Script Web App URL ของโรงเรียนที่นี่
 
 // --- Global Application State ---
 let appData = {
